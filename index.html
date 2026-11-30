@@ -175,19 +175,19 @@ body.gated .asave{display:none!important}
 .pvm.mine{align-self:flex-end;background:var(--accent);color:var(--on-accent,#fff);border-bottom-right-radius:4px}.pvm.their{align-self:flex-start;background:var(--soft,rgba(128,128,128,.16));border-bottom-left-radius:4px}
 .pvempty{color:var(--muted);margin:4px 0}
 #pf-form .fld{display:block;width:100%;margin-bottom:8px}
-
-.sline{display:flex;flex-wrap:wrap;gap:12px 28px;padding:16px 22px;border-radius:14px;background:#12172b;margin:0 0 8px}
-.sline a{display:flex;align-items:center;gap:9px;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
-.sline a::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
-.sline a:hover{text-decoration:underline}
-button.tile.lgt{font:inherit;text-align:left;cursor:pointer;width:100%}
-.tile.lgt .lgs{font-family:var(--font-mono);font-size:.8rem;color:rgba(255,255,255,.9)}
-.tile.lgt[aria-pressed="true"]{outline:3px solid #fff;outline-offset:-4px}
-.lgsel{margin-bottom:20px}
 .tpic{margin:0 0 14px}
 .tpic svg{display:block;width:100%;max-width:400px;margin:0 auto;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,transparent);fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tpic .f{fill:color-mix(in srgb,var(--c) 28%,transparent)}
 .tpic text{fill:currentColor;stroke:none;font:600 11px var(--font-mono,monospace);text-anchor:middle}
+
+.subbar{height:62px;gap:10px;align-items:center}
+.subbar a.sbt2{position:relative;overflow:hidden;isolation:isolate;height:48px;padding:0 24px;border-radius:12px;border-bottom:0;color:#fff;font-size:15px;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.4);background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));flex:none}
+.subbar a.sbt2::before{display:none}
+.subbar a.sbt2>:not(.sbg){position:relative;z-index:1}
+.subbar a.sbt2 .sbg{--k:#fff}
+.subbar a.sbt2:hover{filter:brightness(1.12)}
+.subbar a.sbt2[aria-current]{color:#fff;box-shadow:0 0 0 2px var(--bg,#fff),0 0 0 4px var(--c)}
+@media(max-width:560px){.subbar a.sbt2 .sbg>span:nth-child(n+9){display:none}}
 </style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20%3E%3Cdefs%3E%3CradialGradient%20id=%22fg%22%20cx=%22.38%22%20cy=%22.3%22%20r=%22.85%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23C6FF6A%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%233FBF2F%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%231B7A2A%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2229%22%20fill=%22url%28%23fg%29%22%20stroke=%22%232F8F2A%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M32%2015v34M15%2032h34%22%20stroke=%22%23fff%22%20stroke-width=%2210%22%20stroke-linecap=%22round%22/%3E%3Cellipse%20cx=%2225%22%20cy=%2217%22%20rx=%2213%22%20ry=%226%22%20fill=%22%23fff%22%20opacity=%22.28%22%20transform=%22rotate%28-25%2025%2017%29%22/%3E%3C/svg%3E"><meta name="theme-color" content="#3FBF2F"></head><body>
 <title>INFASUB</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -776,7 +776,7 @@ button,a,.chip,.pbtn{-webkit-tap-highlight-color:transparent;touch-action:manipu
 (function(){
 var LANGS=['ru','tg','en'];
 var UI={
-ru:{t_home:'Главная',t_ai:'Изучаем ИИ',g_subjects:'Предметы',g_tools:'Инструменты',t_books:'Электронные книги',t_tasks:'Задачи и тесты',t_langs:'5 языков программирования',t_calc:'Калькулятор',t_exec:'Исполнитель',t_quiz:'Викторины',quiz_s:'Игры и викторины: составьте программу для робота, чтобы он дошёл до цели.',t_users:'Пользователи',users_t:'Зарегистрированные пользователи',users_total:'Всего зарегистрировано',users_none:'Пока никто не зарегистрировался.',users_main:'Основной предмет',users_since:'Дата регистрации',users_you:'Это вы',users_note:'Список хранится в этом браузере: здесь видны аккаунты, созданные на этом устройстве.',users_search:'Поиск по имени или почте',users_note2:'Список общий: здесь все, кто зарегистрировался на сайте, с любых устройств.',t_olymp:'Олимпиада',t_leaders:'Лидеры',users_nf:'Ничего не найдено.',t_about:'Сведения о программе',
+ru:{t_home:'Главная',t_ai:'Изучаем ИИ',g_subjects:'Предметы',g_tools:'Инструменты',t_books:'Электронные книги',t_tasks:'Задачи и тесты',t_langs:'Языки программирования',t_calc:'Калькулятор',t_exec:'Исполнитель',t_quiz:'Викторины',quiz_s:'Игры и викторины: составьте программу для робота, чтобы он дошёл до цели.',t_users:'Пользователи',users_t:'Зарегистрированные пользователи',users_total:'Всего зарегистрировано',users_none:'Пока никто не зарегистрировался.',users_main:'Основной предмет',users_since:'Дата регистрации',users_you:'Это вы',users_note:'Список хранится в этом браузере: здесь видны аккаунты, созданные на этом устройстве.',users_search:'Поиск по имени или почте',users_note2:'Список общий: здесь все, кто зарегистрировался на сайте, с любых устройств.',t_olymp:'Олимпиада',t_leaders:'Лидеры',users_nf:'Ничего не найдено.',t_about:'Сведения о программе',
  lead:'Справочник по школьным предметам на трёх языках: темы и формулы, электронные книги, задачи с проверкой, калькулятор и пять языков программирования.',
  cta1:'Решать задачи',cta2:'Языки программирования',
  term1:'предметов: 6',term2:'языков интерфейса: 3 (ru · tg · en)',term3:'языков программирования: 5',term_ready:'Выберите модуль ниже',
@@ -785,7 +785,7 @@ ru:{t_home:'Главная',t_ai:'Изучаем ИИ',g_subjects:'Предме�
  fall:'Все',fgen:'Общее',lvl1:'Начальный',lvl2:'Средний',lvl3:'Продвинутый',open:'Открыть',
  tasks_t:'Задачи и тесты',tasks_s:'Выберите предмет, решите задачу и проверьте ответ.',
  progress:'Решено: {n} из {m}',answer:'Ваш ответ',check:'Проверить',ok:'Верно!',bad:'Пока неверно, попробуйте ещё раз.',sol:'Показать решение',solhide:'Скрыть решение',
- langs_t:'5 языков программирования',langs_s:'Одна и та же задача на пяти языках. Сравните, как они устроены.',
+ langs_t:'Языки программирования',langs_s:'Одна и та же задача на пяти языках. Сравните, как они устроены.',
  first:'Первая программа',task:'Задача: сумма чётных чисел от 1 до 100',taskans:'Ответ: 2550',path:'План изучения',
  copy:'Копировать',copied:'Скопировано',copyfail:'Выделено, нажмите Ctrl+C',
  calc_s:'Введите выражение или нажимайте кнопки. Enter вычисляет.',calc_ph:'Выражение',err:'Ошибка',hist:'История',
@@ -793,7 +793,7 @@ ru:{t_home:'Главная',t_ai:'Изучаем ИИ',g_subjects:'Предме�
  ex_ok:'Цель достигнута! Команд: {n}.',ex_wall:'Робот упёрся в стену.',ex_miss:'Цель не достигнута. Измените программу.',ex_empty:'Добавьте команды.',
  about_t:'Сведения о программе',auth_t:'Авторы (исполнители)',goal_t:'Наша цель',goal:'Развитие цифрового образования, повышение интереса молодёжи к информационным технологиям и точным наукам, а также создание доступных возможностей для самостоятельного обучения и подготовки к олимпиадам.',auth_l:'Проект INFASUB создали два автора:',authors:[{n:'Шамсзода Рукия Муким',r:'Автор · 11 класс',d:'Призёр многих олимпиад по информатике.'},{n:'Шамсзода Муким Нарзулло',r:'Второй автор · преподаватель информатики',d:'Преподаватель информатики с 15-летним педагогическим стажем. За годы профессиональной деятельности подготовил множество учеников, добившихся высоких результатов на предметных олимпиадах и ставших их призёрами.'}],
  about:['INFASUB (Information about subjects) — справочник по школьным предметам.','Предметы: информатика, алгебра, геометрия, физика, химия, биология.','Языки интерфейса: русский, таджикский, английский.','Внутри: темы и формулы, электронные книги, задачи с проверкой, калькулятор и пять языков программирования.']},
-tg:{t_home:'Асосӣ',t_ai:'Омӯзиши зеҳни сунъӣ',g_subjects:'Фанҳо',g_tools:'Абзорҳо',t_books:'Китобҳои электронӣ',t_tasks:'Масъалаҳо ва тестҳо',t_langs:'5 забони барномасозӣ',t_calc:'Калкулятор',t_exec:'Тартибдиҳанда',t_quiz:'Викторинаҳо',quiz_s:'Бозиҳо ва викторинаҳо: барои робот барнома тартиб диҳед, то ӯ ба ҳадаф расад.',t_users:'Корбарон',users_t:'Корбарони сабтшуда',users_total:'Ҳамагӣ сабт шудаанд',users_none:'Ҳоло касе сабти ном накардааст.',users_main:'Фанни асосӣ',users_since:'Санаи сабти ном',users_you:'Ин шумо',users_note:'Рӯйхат дар ҳамин браузер нигоҳ дошта мешавад: ин ҷо аккаунтҳои дар ин дастгоҳ сохташуда намоён аст.',users_search:'Ҷустуҷӯ аз рӯи ном ё почта',users_note2:'Рӯйхат умумӣ аст: ин ҷо ҳамаи касоне, ки дар сайт сабти ном кардаанд, аз ҳама дастгоҳҳо.',t_olymp:'Олимпиада',t_leaders:'Пешсафон',users_nf:'Чизе ёфт нашуд.',t_about:'Маълумот дар бораи барнома',
+tg:{t_home:'Асосӣ',t_ai:'Омӯзиши зеҳни сунъӣ',g_subjects:'Фанҳо',g_tools:'Абзорҳо',t_books:'Китобҳои электронӣ',t_tasks:'Масъалаҳо ва тестҳо',t_langs:'Забонҳои барномасозӣ',t_calc:'Калкулятор',t_exec:'Тартибдиҳанда',t_quiz:'Викторинаҳо',quiz_s:'Бозиҳо ва викторинаҳо: барои робот барнома тартиб диҳед, то ӯ ба ҳадаф расад.',t_users:'Корбарон',users_t:'Корбарони сабтшуда',users_total:'Ҳамагӣ сабт шудаанд',users_none:'Ҳоло касе сабти ном накардааст.',users_main:'Фанни асосӣ',users_since:'Санаи сабти ном',users_you:'Ин шумо',users_note:'Рӯйхат дар ҳамин браузер нигоҳ дошта мешавад: ин ҷо аккаунтҳои дар ин дастгоҳ сохташуда намоён аст.',users_search:'Ҷустуҷӯ аз рӯи ном ё почта',users_note2:'Рӯйхат умумӣ аст: ин ҷо ҳамаи касоне, ки дар сайт сабти ном кардаанд, аз ҳама дастгоҳҳо.',t_olymp:'Олимпиада',t_leaders:'Пешсафон',users_nf:'Чизе ёфт нашуд.',t_about:'Маълумот дар бораи барнома',
  lead:'Маълумотнома оид ба фанҳои мактабӣ ба се забон: мавзӯъҳо ва формулаҳо, китобҳои электронӣ, масъалаҳо бо санҷиш, калкулятор ва панҷ забони барномасозӣ.',
  cta1:'Масъалаҳо ҳал кунед',cta2:'Забонҳои барномасозӣ',
  term1:'фанҳо: 6',term2:'забонҳои интерфейс: 3 (ru · tg · en)',term3:'забонҳои барномасозӣ: 5',term_ready:'Дар поён модулро интихоб кунед',
@@ -802,7 +802,7 @@ tg:{t_home:'Асосӣ',t_ai:'Омӯзиши зеҳни сунъӣ',g_subjects:'
  fall:'Ҳама',fgen:'Умумӣ',lvl1:'Оғозӣ',lvl2:'Миёна',lvl3:'Пешрафта',open:'Кушодан',
  tasks_t:'Масъалаҳо ва тестҳо',tasks_s:'Фанро интихоб кунед, масъаларо ҳал кунед ва ҷавобро санҷед.',
  progress:'Ҳал шуд: {n} аз {m}',answer:'Ҷавоби шумо',check:'Санҷидан',ok:'Дуруст!',bad:'Ҳоло нодуруст аст, боз кӯшиш кунед.',sol:'Ҳалро нишон диҳед',solhide:'Ҳалро пинҳон кунед',
- langs_t:'5 забони барномасозӣ',langs_s:'Як масъала бо панҷ забон. Муқоиса кунед, ки онҳо чӣ гуна сохта шудаанд.',
+ langs_t:'Забонҳои барномасозӣ',langs_s:'Як масъала бо панҷ забон. Муқоиса кунед, ки онҳо чӣ гуна сохта шудаанд.',
  first:'Барномаи аввал',task:'Масъала: суммаи ададҳои ҷуфт аз 1 то 100',taskans:'Ҷавоб: 2550',path:'Нақшаи омӯзиш',
  copy:'Нусха бардоштан',copied:'Нусха шуд',copyfail:'Интихоб шуд, Ctrl+C-ро пахш кунед',
  calc_s:'Ифодаро нависед ё тугмаҳоро пахш кунед. Enter ҳисоб мекунад.',calc_ph:'Ифода',err:'Хато',hist:'Таърих',
@@ -810,7 +810,7 @@ tg:{t_home:'Асосӣ',t_ai:'Омӯзиши зеҳни сунъӣ',g_subjects:'
  ex_ok:'Ҳадаф ба даст омад! Фармонҳо: {n}.',ex_wall:'Робот ба девор бархурд.',ex_miss:'Ба ҳадаф нарасид. Барномаро тағйир диҳед.',ex_empty:'Фармонҳо илова кунед.',
  about_t:'Маълумот дар бораи барнома',auth_t:'Муаллифон (иҷрокунандагон)',goal_t:'Мақсади мо',goal:'Рушди таълими рақамӣ, баланд бардоштани таваҷҷӯҳи ҷавонон ба технологияҳои иттилоотӣ ва илмҳои дақиқ, инчунин фароҳам овардани имкониятҳои дастрас барои худомӯзӣ ва омодагӣ ба олимпиадаҳо.',auth_l:'Лоиҳаи INFASUB-ро ду муаллиф таҳия кардаанд:',authors:[{n:'Шамсзода Руқия Муқим',r:'Муаллиф · синфи 11',d:'Ғолиби ҷоизадори бисёр олимпиадаҳои информатика.'},{n:'Шамсзода Муқим Нарзулло',r:'Муаллифи дуюм · омӯзгори информатика',d:'Омӯзгори информатика бо 15 соли собиқаи педагогӣ. Дар тӯли фаъолияти касбӣ шумораи зиёди хонандагонро омода кардааст, ки дар олимпиадаҳои фаннӣ ба натиҷаҳои баланд расида, ғолибони ҷоизадор шудаанд.'}],
  about:['INFASUB (Information about subjects) — маълумотнома оид ба фанҳои мактабӣ.','Фанҳо: информатика, алгебра, геометрия, физика, химия, биология.','Забонҳои интерфейс: русӣ, тоҷикӣ, англисӣ.','Дарун: мавзӯъҳо ва формулаҳо, китобҳои электронӣ, масъалаҳо бо санҷиш, калкулятор ва панҷ забони барномасозӣ.']},
-en:{t_home:'Home',t_ai:'Learn AI',g_subjects:'Subjects',g_tools:'Tools',t_books:'E-books',t_tasks:'Problems and tests',t_langs:'5 programming languages',t_calc:'Calculator',t_exec:'Executor',t_quiz:'Quizzes',quiz_s:'Games and quizzes: write a program so the robot reaches the target.',t_users:'Users',users_t:'Registered users',users_total:'Total registered',users_none:'Nobody has registered yet.',users_main:'Main subject',users_since:'Registered',users_you:'You',users_note:'The list is stored in this browser: it shows accounts created on this device.',users_search:'Search by name or email',users_note2:'The list is shared: everyone who registered on the site, from any device.',t_olymp:'Olympiad',t_leaders:'Leaders',users_nf:'Nothing found.',t_about:'Information about the program',
+en:{t_home:'Home',t_ai:'Learn AI',g_subjects:'Subjects',g_tools:'Tools',t_books:'E-books',t_tasks:'Problems and tests',t_langs:'Programming languages',t_calc:'Calculator',t_exec:'Executor',t_quiz:'Quizzes',quiz_s:'Games and quizzes: write a program so the robot reaches the target.',t_users:'Users',users_t:'Registered users',users_total:'Total registered',users_none:'Nobody has registered yet.',users_main:'Main subject',users_since:'Registered',users_you:'You',users_note:'The list is stored in this browser: it shows accounts created on this device.',users_search:'Search by name or email',users_note2:'The list is shared: everyone who registered on the site, from any device.',t_olymp:'Olympiad',t_leaders:'Leaders',users_nf:'Nothing found.',t_about:'Information about the program',
  lead:'A reference for school subjects in three languages: topics and formulas, e-books, problems with answer checking, a calculator and five programming languages.',
  cta1:'Solve problems',cta2:'Programming languages',
  term1:'subjects: 6',term2:'interface languages: 3 (ru · tg · en)',term3:'programming languages: 5',term_ready:'Choose a module below',
@@ -819,7 +819,7 @@ en:{t_home:'Home',t_ai:'Learn AI',g_subjects:'Subjects',g_tools:'Tools',t_books:
  fall:'All',fgen:'General',lvl1:'Beginner',lvl2:'Intermediate',lvl3:'Advanced',open:'Open',
  tasks_t:'Problems and tests',tasks_s:'Choose a subject, solve a problem and check your answer.',
  progress:'Solved: {n} of {m}',answer:'Your answer',check:'Check',ok:'Correct!',bad:'Not yet, try again.',sol:'Show solution',solhide:'Hide solution',
- langs_t:'5 programming languages',langs_s:'The same task in five languages. Compare how they are built.',
+ langs_t:'Programming languages',langs_s:'The same task in five languages. Compare how they are built.',
  first:'First program',task:'Task: sum of even numbers from 1 to 100',taskans:'Answer: 2550',path:'Learning path',
  copy:'Copy',copied:'Copied',copyfail:'Selected, press Ctrl+C',
  calc_s:'Type an expression or use the keys. Enter calculates.',calc_ph:'Expression',err:'Error',hist:'History',
@@ -1125,7 +1125,7 @@ function renderChrome(){
   nav+='<div class="ng">'+esc(ui('g_tools'))+'</div>';
   TOOLS.forEach(function(t){nav+='<a class="nv" href="#'+t.id+'" style="--c:'+col(t.c)+'" '+(view===t.id?'aria-current="page"':'')+'><i></i>'+esc(ui(t.key))+'</a>';});
   $('#nav').innerHTML=nav;
-  $('#subbar').innerHTML=SUBJECTS.map(function(x){return '<a href="#'+x.id+'" style="--c:'+col(x.c)+'" '+(view===x.id?'aria-current="page"':'')+'>'+esc(tr(x.name))+'</a>'}).join('');
+  $('#subbar').innerHTML=SUBJECTS.map(function(x){return '<a class="sbt2" href="#'+x.id+'" style="--c:'+col(x.c)+'" '+(view===x.id?'aria-current="page"':'')+'>'+bgAnim(x.id)+'<span>'+esc(tr(x.name))+'</span></a>'}).join('');
   renderStatus();
 }
 function solvedCount(){var n=0;PROBLEMS.forEach(function(p){if(solved[p.id])n++});return n;}
@@ -1137,17 +1137,9 @@ function renderStatus(){
 function head(title,sub,code,c){
   return '<a class="back" href="#home">'+esc(ui('back'))+'</a><div class="sv-head" style="--c:'+col(c)+'"><span class="code">'+code+'</span><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>';
 }
-function subLine(){return '<div class="sline">'+SUBJECTS.map(function(x){return '<a href="#'+x.id+'" style="--c:'+col(x.c)+'">'+esc(tr(x.name))+'</a>'}).join('')+'</div>'}
-var LGC={py:'blue',js:'yellow',cpp:'violet',java:'orange',cs:'green'};
-var LGK={py:['def','print()','import','[ ]','for','if','None',':','lambda','range'],js:['{ }','=>','const','let','( )',';','async','===','[ ]','fn()'],cpp:['#include','<<','::','int','&','std','cout','{ }','vector','->'],java:['class','public','void','new','static',';','String','{ }','main','int'],cs:['using','var','#','{ }','=>','class','async','get;','string','LINQ']};
-function bgLang(id){var r=bgRand(7+PL.map(function(p){return p.id}).indexOf(id)*131),h='',i,k=LGK[id];function N(a,b){return (a+r()*(b-a)).toFixed(1)}
-  for(i=0;i<20;i++){var d=N(6,13);h+='<span class="bg-s" style="left:'+N(2,92)+'%;top:'+N(4,86)+'%;font-family:var(--font-mono);font-size:'+Math.round(+N(12,30))+'px;animation-duration:'+d+'s;animation-delay:-'+N(0,d)+'s">'+k[i%k.length]+'</span>';}
-  return '<div class="sbg" aria-hidden="true">'+h+'</div>'}
-function lgTile(p,tag){var a=tag==='a';return '<'+(a?'a href="#languages" data-plgo="':'button type="button" data-pl="')+p.id+'"'+(a?'':' aria-pressed="'+(p.id===curPl)+'"')+' class="tile sbt lgt" style="--c:'+col(LGC[p.id])+'">'+bgLang(p.id)+'<div class="tile-top"><span class="code">'+p.id.toUpperCase()+'</span><b>→</b></div><h3>'+esc(p.name)+'</h3><p>'+esc(tr(p.about))+'</p></'+(a?'a':'button')+'>'}
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-plgo]'):null;if(t)curPl=t.getAttribute('data-plgo')});
 function viewHome(){
-  var tiles=subLine();
-  var tt=TOOLS.filter(function(t){return t.id!=='languages'}).map(function(t){
+  var tiles=SUBJECTS.map(subTile).join('');
+  var tt=TOOLS.map(function(t){
     return '<a class="tile" href="#'+t.id+'" style="--c:'+col(t.c)+'"><div class="tile-top"><span class="code">'+t.code+'</span><b>→</b></div><h3>'+esc(ui(t.key))+'</h3><div class="snip">'+esc(t.snip)+'</div></a>';
   }).join('');
   return '<div class="hero"><div><div class="cm">Information about subjects</div><h1 class="wm"><span class="a">INFA</span><span class="b">SUB</span><span class="c2">()</span></h1>'+
@@ -1155,7 +1147,7 @@ function viewHome(){
     '<div class="cta"><a class="btn" href="#problems">'+esc(ui('cta1'))+'</a><a class="btn ghost" href="#languages">'+esc(ui('cta2'))+'</a></div></div>'+
     '<div class="term"><div class="term-bar"><i style="background:var(--s-red)"></i><i style="background:var(--s-yellow)"></i><i style="background:var(--s-green)"></i><span>terminal</span></div>'+
     '<pre><span class="f">$</span> infasub <span class="k">--start</span>\n<span class="s">✓</span> '+esc(ui('term1'))+'\n<span class="s">✓</span> '+esc(ui('term2'))+'\n<span class="s">✓</span> '+esc(ui('term3'))+': <span class="t">Python · JavaScript · C++ · Java · C#</span>\n<span class="f">&gt;</span> '+esc(ui('term_ready'))+'<span class="cur"></span></pre></div></div>'+
-    '<h2 class="cm">'+esc(ui('g_subjects'))+'</h2>'+tiles+'<h2 class="cm">'+esc(ui('t_langs'))+'</h2><div class="tiles">'+PL.map(function(p){return lgTile(p,'a')}).join('')+'</div>'+
+    '<h2 class="cm">'+esc(ui('g_subjects'))+'</h2><div class="tiles">'+tiles+'</div>'+
     '<h2 class="cm">'+esc(ui('g_tools'))+'</h2><div class="tiles">'+tt+'</div>';
 }
 
@@ -1329,15 +1321,15 @@ var AI_L=[
 {t:'Языковые модели: как работает чат-бот|Моделҳои забонӣ: чат-бот чӣ тавр кор мекунад|Language models: how a chatbot works',b:'Чат-бот разбивает текст на токены (части слов) и снова и снова предсказывает следующий токен. Основа — архитектура «трансформер» с механизмом внимания.\nСначала идёт предобучение на огромных текстах, потом дообучение на хороших ответах и оценках людей. Модель может ошибаться и выдумывать, поэтому важные факты нужно проверять.|Чат-бот матнро ба токенҳо (қисмҳои калима) ҷудо мекунад ва токени навбатиро бор-бор пешгӯӣ менамояд. Асос — меъмории «трансформер» бо механизми диққат.\nАввал дар матнҳои азим пешомӯзӣ мегузарад, баъд бо ҷавобҳои хуб ва баҳои одамон такмил меёбад. Модел метавонад хато кунад ва тахмин бофад, бинобар ин далелҳои муҳимро бояд санҷид.|A chatbot splits text into tokens (word pieces) and predicts the next token again and again. The core is the "transformer" architecture with an attention mechanism.\nFirst comes pre-training on huge amounts of text, then fine-tuning on good answers and human feedback. A model can be wrong or make things up, so important facts must be checked.',
  v:function(){return tbl(['Текст|Матн|Text','Токены|Токенҳо|Tokens'],[['Hello world','Hel · lo · world'],['Artificial intelligence','Art · ificial · intelli · gence'],['2 + 2 =','2 · + · 2 · =']])+cap('Модель выбирает следующий токен с наибольшей вероятностью.|Модел токени навбатиро бо эҳтимолияти калонтарин интихоб мекунад.|The model picks the next token with the highest probability.')}},
 {t:'Свой проект: план по шагам|Лоиҳаи худӣ: нақша қадам ба қадам|Your own project: step by step',b:'Помните об этике: данные людей нужно беречь, а ответы ИИ — проверять.|Ахлоқро фаромӯш накунед: маълумоти одамонро бояд ҳифз кард, ҷавобҳои ЗС-ро бояд санҷид.|Remember ethics: protect the data of people and check the answers of AI.',
- v:function(){return tbl(['Шаг|Қадам|Step','Что делать|Чӣ кор кардан лозим|What to do'],[['1','Выучить Python (раздел «5 языков»)|Python-ро омӯхтан (бахши «5 забон»)|Learn Python (the languages section)'],['2','Освоить NumPy, pandas и matplotlib|NumPy, pandas ва matplotlib-ро аз худ кардан|Learn NumPy, pandas and matplotlib'],['3','Собрать данные и обучить модель в scikit-learn|Маълумот ҷамъ карда, модели scikit-learn-ро омӯзонед|Collect data and train a model in scikit-learn'],['4','Попробовать нейросеть в PyTorch (бесплатно в Google Colab)|Шабакаи нейрониро дар PyTorch санҷед (ройгон дар Google Colab)|Try a neural network in PyTorch (free in Google Colab)'],['5','Сделать проект и участвовать в Kaggle|Лоиҳа созед ва дар Kaggle иштирок кунед|Build a project and join Kaggle competitions']])+cap('Бесплатно учиться: Kaggle Learn, fast.ai, видео 3Blue1Brown о нейросетях.|Ройгон омӯзед: Kaggle Learn, fast.ai, видеоҳои 3Blue1Brown дар бораи шабакаҳои нейронӣ.|Free learning: Kaggle Learn, fast.ai, the 3Blue1Brown videos on neural networks.')}}
+ v:function(){return tbl(['Шаг|Қадам|Step','Что делать|Чӣ кор кардан лозим|What to do'],[['1','Выучить Python (раздел «Языки программирования»)|Python-ро омӯхтан (бахши «Забонҳои барномасозӣ»)|Learn Python (the languages section)'],['2','Освоить NumPy, pandas и matplotlib|NumPy, pandas ва matplotlib-ро аз худ кардан|Learn NumPy, pandas and matplotlib'],['3','Собрать данные и обучить модель в scikit-learn|Маълумот ҷамъ карда, модели scikit-learn-ро омӯзонед|Collect data and train a model in scikit-learn'],['4','Попробовать нейросеть в PyTorch (бесплатно в Google Colab)|Шабакаи нейрониро дар PyTorch санҷед (ройгон дар Google Colab)|Try a neural network in PyTorch (free in Google Colab)'],['5','Сделать проект и участвовать в Kaggle|Лоиҳа созед ва дар Kaggle иштирок кунед|Build a project and join Kaggle competitions']])+cap('Бесплатно учиться: Kaggle Learn, fast.ai, видео 3Blue1Brown о нейросетях.|Ройгон омӯзед: Kaggle Learn, fast.ai, видеоҳои 3Blue1Brown дар бораи шабакаҳои нейронӣ.|Free learning: Kaggle Learn, fast.ai, the 3Blue1Brown videos on neural networks.')}}
 ];
 function viewAI(){
   var h=bgHead(head(ui('t_ai'),L3('Как люди создают искусственный интеллект: от первой модели до чат-бота. Графики, таблицы и код.|Одамон зеҳни сунъиро чӣ тавр месозанд: аз модели аввал то чат-бот. Графикҳо, ҷадвалҳо ва код.|How people build artificial intelligence: from a first model to a chatbot. Graphs, tables and code.'),'AI','violet'),'inf').replace('sv-head hasbg','sv-head hasbg cover');
   return h+AI_L.map(function(l,i){return '<section class="ailes" style="--c:'+col('violet')+'"><div class="ailn">'+(i+1)+'</div><div class="ailb"><h3>'+esc(L3(l.t))+'</h3>'+L3(l.b).split('\n').map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'<div class="tvis">'+l.v()+'</div></div></section>'}).join('');
 }
 function viewSubjects(){
-  var tiles=subLine();
-  return head(ui('g_subjects'),L3('Выберите предмет: темы, формулы, графики, таблицы и задачи.|Фанро интихоб кунед: мавзӯъҳо, формулаҳо, графикҳо, ҷадвалҳо ва масъалаҳо.|Choose a subject: topics, formulas, graphs, tables and problems.'),'SUBJECTS','blue')+tiles;
+  var tiles=SUBJECTS.map(subTile).join('');
+  return head(ui('g_subjects'),L3('Выберите предмет: темы, формулы, графики, таблицы и задачи.|Фанро интихоб кунед: мавзӯъҳо, формулаҳо, графикҳо, ҷадвалҳо ва масъалаҳо.|Choose a subject: topics, formulas, graphs, tables and problems.'),'SUBJECTS','blue')+'<div class="tiles">'+tiles+'</div>';
 }
 function viewSubject(id){
   var s=subj(id),out=bgHead(head(tr(s.name),tr(s.desc),s.code,s.c),id).replace('sv-head hasbg','sv-head hasbg cover');
@@ -1520,14 +1512,14 @@ function checkProblem(id){
   updateProgress();
 }
 function viewLangs(){
-  return head(ui('langs_t'),ui('langs_s'),'CODE','violet')+'<div class="tiles lgsel" id="lang-tabs"></div><div class="lang-grid" id="lang-body"></div>';
+  return head(ui('langs_t'),ui('langs_s'),'CODE','violet')+'<div class="chips" id="lang-tabs"></div><div class="lang-grid" id="lang-body"></div>';
 }
 function codebox(key,title,code){
   return '<div class="codebox"><div class="codebar"><span>'+esc(title)+'</span><button type="button" data-copy="'+key+'">'+ui('copy')+'</button></div><pre id="code-'+key+'">'+hl(code,curPl)+'</pre></div>';
 }
 function renderLangList(){
   track('pl',curPl);
-  $('#lang-tabs').innerHTML=PL.map(function(p){return lgTile(p,'b')}).join('');
+  $('#lang-tabs').innerHTML=PL.map(function(p){return '<button type="button" class="chip" data-pl="'+p.id+'" aria-pressed="'+(p.id===curPl)+'">'+esc(p.name)+'</button>'}).join('');
   var p=PL.filter(function(x){return x.id===curPl})[0];
   $('#lang-body').innerHTML=
     '<div class="lang-info"><h3>'+esc(p.name)+'</h3><p>'+esc(tr(p.about))+'</p>'+
