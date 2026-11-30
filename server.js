@@ -493,6 +493,60 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type'
 };
 
+// ===== AI tutor (Anthropic API) =====
+const AI_KEY = process.env.ANTHROPIC_API_KEY || '';
+const AI_MODEL = process.env.AI_MODEL || 'claude-haiku-5-5';
+const AI_PER_HOUR = parseInt(process.env.AI_PER_HOUR || '40', 10);
+const aiHits = {};
+const AI_SYSTEM = [
+  'You are the INFASUB AI tutor, a friendly teacher built into a school-learning website for students in Tajikistan and nearby countries.',
+  'Subjects on the site: computer science, algebra, geometry, physics, chemistry, biology, plus a course "Learn AI" and programming in Python, JavaScript, C++, Java, C#.',
+  'You can chat freely, answer questions on any school topic, and solve problems. For maths, physics and chemistry problems show the solution step by step and give the final answer clearly. For code, give short working examples and explain them.',
+  'When a student asks for a study plan (how to learn something), build a concrete plan: goal, total time, weeks or days, daily time (realistic for a school student), topics in order, practice tasks, a self-check at the end of each stage, and what to do if it is too hard. Ask at most one short clarifying question only if the level or deadline is truly unknown; otherwise assume a beginner and a 4-week plan and say so.',
+  'Mention the matching section of the site when useful (topics and formulas inside each subject, "Problems and tests", "Olympiad", "Learn AI", "E-books").',
+  'Be accurate. If you are not sure, say so instead of inventing facts. Do not do cheating on an ongoing olympiad: if the student says it is an olympiad task in progress, explain the idea and hints but not the final answer.',
+  'Style: warm, clear, short paragraphs. Use plain text, **bold** for key words and lines starting with "- " for lists. No markdown tables, no headings with #. Keep answers under about 350 words unless a full plan or solution needs more.',
+  'Always reply in the language the student writes in (Russian, Tajik or English). If unclear, use the site language given below.'
+].join('\n');
+async function actAi(d) {
+  const me = authTok(d);
+  if (!me) return { ok: false, error: 'auth' };
+  if (!AI_KEY) return { ok: false, error: 'noai' };
+  const now = Date.now();
+  const hits = (aiHits[me] = (aiHits[me] || []).filter((t) => now - t < 3600000));
+  if (hits.length >= AI_PER_HOUR) return { ok: false, error: 'limit' };
+  const raw = (Array.isArray(d.messages) ? d.messages : []).slice(-12).map((m) => ({
+    role: m && m.role === 'assistant' ? 'assistant' : 'user',
+    content: String((m && m.content) || '').slice(0, 2000)
+  })).filter((m) => m.content.trim());
+  while (raw.length && raw[0].role !== 'user') raw.shift();
+  const msgs = [];
+  for (const m of raw) {
+    const last = msgs[msgs.length - 1];
+    if (last && last.role === m.role) last.content += '\n' + m.content; else msgs.push({ role: m.role, content: m.content });
+  }
+  if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return { ok: false, error: 'invalid' };
+  hits.push(now);
+  const site = { ru: 'Russian', tg: 'Tajik', en: 'English' }[d.lang] || 'Russian';
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), 45000);
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': AI_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: AI_MODEL, max_tokens: 1400, system: AI_SYSTEM + '\nSite language: ' + site + '.', messages: msgs })
+    });
+    const j = await r.json();
+    if (!r.ok) { console.error('ai error', r.status, JSON.stringify(j).slice(0, 300)); return { ok: false, error: 'ai' }; }
+    const text = (j.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
+    return text ? { ok: true, text } : { ok: false, error: 'ai' };
+  } catch (e) {
+    console.error('ai error', e.message);
+    return { ok: false, error: 'ai' };
+  } finally { clearTimeout(to); }
+}
+
 function reply(res, code, obj) {
   res.writeHead(code, Object.assign({ 'Content-Type': 'application/json; charset=utf-8' }, CORS));
   res.end(JSON.stringify(obj));
@@ -500,12 +554,12 @@ function reply(res, code, obj) {
 
 const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
-  if (req.method === 'GET') return reply(res, 200, { ok: true, service: 'infasub-api', storage: USE_REST ? 'remote' : 'file', ready: loaded });
+  if (req.method === 'GET') return reply(res, 200, { ok: true, service: 'infasub-api', ai: !!AI_KEY, storage: USE_REST ? 'remote' : 'file', ready: loaded });
   if (req.method !== 'POST') return reply(res, 405, { ok: false, error: 'invalid' });
   if (!loaded) return reply(res, 200, { ok: false, error: 'net' });
 
   let body = '';
-  req.on('data', (c) => { body += c; if (body.length > 40000) req.destroy(); });
+  req.on('data', (c) => { body += c; if (body.length > 60000) req.destroy(); });
   req.on('end', async () => {
     let out;
     try {
@@ -533,6 +587,7 @@ const server = http.createServer((req, res) => {
         case 'admin_edit': out = actAdminEdit(d); break;
         case 'admin_delete': out = actAdminDelete(d); break;
         case 'admin_reset': out = actAdminReset(d); break;
+        case 'ai_chat':    out = await actAi(d); break;
         default:           out = { ok: false, error: 'invalid' };
       }
     } catch (e) { console.error(e); out = { ok: false, error: 'net' }; }
