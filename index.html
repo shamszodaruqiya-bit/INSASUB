@@ -180,14 +180,14 @@ body.gated .asave{display:none!important}
 .tpic .f{fill:color-mix(in srgb,var(--c) 28%,transparent)}
 .tpic text{fill:currentColor;stroke:none;font:600 11px var(--font-mono,monospace);text-anchor:middle}
 
-.subbar{height:62px;gap:10px;align-items:center}
-.subbar a.sbt2{position:relative;overflow:hidden;isolation:isolate;height:48px;padding:0 24px;border-radius:12px;border-bottom:0;color:#fff;font-size:15px;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.4);background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));flex:none}
+.subbar{height:48px;gap:0;align-items:stretch;max-width:none;padding-inline:0;margin-inline:0}
+.subbar a.sbt2{position:relative;overflow:hidden;isolation:isolate;flex:1 0 auto;min-width:120px;justify-content:center;padding:0 22px;border-radius:0;border-bottom:3px solid transparent;color:var(--fg);font-size:14px;font-weight:700;background:color-mix(in srgb,var(--c) 9%,var(--surface))}
+.subbar a.sbt2+a.sbt2{border-left:1px solid var(--line)}
 .subbar a.sbt2::before{display:none}
 .subbar a.sbt2>:not(.sbg){position:relative;z-index:1}
-.subbar a.sbt2 .sbg{--k:#fff}
-.subbar a.sbt2:hover{filter:brightness(1.12)}
-.subbar a.sbt2[aria-current]{color:#fff;box-shadow:0 0 0 2px var(--bg,#fff),0 0 0 4px var(--c)}
-@media(max-width:560px){.subbar a.sbt2 .sbg>span:nth-child(n+9){display:none}}
+.subbar a.sbt2 .sbg{opacity:.55}
+.subbar a.sbt2:hover{background:color-mix(in srgb,var(--c) 18%,var(--surface));border-bottom-color:var(--c)}
+.subbar a.sbt2[aria-current]{color:var(--fg);border-bottom-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--surface))}
 </style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20%3E%3Cdefs%3E%3CradialGradient%20id=%22fg%22%20cx=%22.38%22%20cy=%22.3%22%20r=%22.85%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23C6FF6A%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%233FBF2F%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%231B7A2A%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2229%22%20fill=%22url%28%23fg%29%22%20stroke=%22%232F8F2A%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M32%2015v34M15%2032h34%22%20stroke=%22%23fff%22%20stroke-width=%2210%22%20stroke-linecap=%22round%22/%3E%3Cellipse%20cx=%2225%22%20cy=%2217%22%20rx=%2213%22%20ry=%226%22%20fill=%22%23fff%22%20opacity=%22.28%22%20transform=%22rotate%28-25%2025%2017%29%22/%3E%3C/svg%3E"><meta name="theme-color" content="#3FBF2F"></head><body>
 <title>INFASUB</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1298,7 +1298,7 @@ var TV={
 function topicVis(id,i){var f=TV[id+':'+i];if(!f)return '';try{return '<div class="tvis">'+f()+'</div>'}catch(e){return ''}}
 function subTabs(id){return '<div class="subtabs">'+SUBJECTS.map(function(s){return '<a href="#'+s.id+'" style="--c:'+col(s.c)+'"'+(s.id===id?' aria-current="page"':'')+'>'+esc(tr(s.name))+'</a>'}).join('')+'</div>'}
 
-function subTile(s){return '<a class="tile sbt" href="#'+s.id+'" style="--c:'+col(s.c)+'">'+bgAnim(s.id)+'<div class="tile-top"><span class="code">'+s.code+'</span><b>→</b></div><h3>'+esc(tr(s.name))+'</h3><p>'+esc(tr(s.desc))+'</p></a>'}
+function subTile(s){return '<a class="tile" href="#'+s.id+'" style="--c:'+col(s.c)+'">'+'<div class="tile-top"><span class="code">'+s.code+'</span><b>→</b></div><h3>'+esc(tr(s.name))+'</h3><p>'+esc(tr(s.desc))+'</p></a>'}
 /* ===== AI course ===== */
 var GD={w:-4,lr:.3};
 function gdHtml(){var w=GD.w,l=(w-2)*(w-2);return '<div id="gdbox">'+G([function(x){return (x-2)*(x-2)}],[-5,7],[0,40],[{x:Math.max(-5,Math.min(7,w)),y:Math.min(40,l),t:'w'}])+'<p class="tvc">w = '+w.toFixed(2)+' · '+L3('потеря|талафот|loss')+' = '+l.toFixed(2)+' · lr = '+GD.lr+'</p><div class="gdb"><button type="button" class="btn" data-gd="step">'+L3('Шаг вниз|Қадам ба поён|Step down')+'</button><button type="button" class="rdbtn" data-gd="lr:0.05">lr 0.05</button><button type="button" class="rdbtn" data-gd="lr:0.3">lr 0.3</button><button type="button" class="rdbtn" data-gd="lr:1.05">lr 1.05</button><button type="button" class="rdbtn" data-gd="reset">↺</button></div></div>'}
