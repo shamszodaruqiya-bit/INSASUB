@@ -285,7 +285,7 @@ function streakStats(days) {
   }
   return { cur, best, total: arr.length };
 }
-const OL_SUBJ = ['inf', 'alg', 'geo', 'phy', 'che', 'bio', 'tjk', 'rus', 'eng', 'his', 'gog', 'law'];
+const OL_SUBJ = ['inf', 'alg', 'geo', 'phy', 'che', 'bio', 'lit', 'tjk', 'rus', 'eng', 'gog', 'his', 'whi', 'law'];
 const OL_LEVELS = ['city', 'region', 'rep']; /* городская, областная, республиканская */
 
 function actStreakSave(d) {
