@@ -257,7 +257,7 @@ function actSync(d) {
     const u = db.users[e], p = u.p || {};
     return {
       id: uid(e), name: u.name, em: adminView ? e : maskEmail(e), main: p.main || '', av: p.av || '', school: p.school || '',
-      country: p.country || '', city: p.city || '', about: p.about || '', created: u.created || 0, adm: isAdmin(e), aed: u.aed || 0,
+      country: p.country || '', city: p.city || '', about: p.about || '', cls: p.cls || '', org: p.org || '', contrib: p.contrib || '', created: u.created || 0, adm: isAdmin(e), aed: u.aed || 0,
       ago: seen[e] ? Math.round((now - seen[e]) / 1000) : null
     };
   });
@@ -285,7 +285,8 @@ function streakStats(days) {
   }
   return { cur, best, total: arr.length };
 }
-const OL_SUBJ = ['inf', 'alg', 'geo', 'phy', 'che', 'bio'];
+const OL_SUBJ = ['inf', 'alg', 'geo', 'phy', 'che', 'bio', 'tjk', 'rus', 'eng', 'his', 'gog', 'law'];
+const OL_LEVELS = ['city', 'region', 'rep']; /* городская, областная, республиканская */
 
 function actStreakSave(d) {
   const me = authTok(d);
@@ -326,10 +327,12 @@ function actOlympSubmit(d) {
   const subj = String(d.subj || '');
   if (!o) return { ok: false, error: 'notjoined' };
   if (!OL_SUBJ.includes(subj)) return { ok: false, error: 'invalid' };
-  if (!o.res[subj]) {
+  const lv = OL_LEVELS.includes(String(d.lv)) ? String(d.lv) : 'city';
+  const key = lv + ':' + subj;
+  if (!o.res[key] && !(lv === 'city' && o.res[subj])) { /* старые результаты без этапа считаются городским этапом */
     const score = Math.max(0, Math.min(20, Math.floor(Number(d.score) || 0)));
     const secs = Math.max(score * 4, Math.min(1800, Math.floor(Number(d.secs) || 0)));
-    o.res[subj] = { score, secs, t: Date.now() };
+    o.res[key] = { score, secs, t: Date.now() };
     save();
   }
   return { ok: true, olymp: o };
@@ -373,7 +376,8 @@ function actProfile(d) {
   u.p = {
     main: MAINS.includes(p.main) ? p.main : '',
     av: /^[a-z]+:\d$/.test(String(p.av || '')) ? String(p.av) : '',
-    school: cut(p.school, 60), country: cut(p.country, 40), city: cut(p.city, 40), about: cut(p.about, 200)
+    school: cut(p.school, 60), country: cut(p.country, 40), city: cut(p.city, 40), about: cut(p.about, 500),
+    cls: cut(p.cls, 10), org: cut(p.org, 80), contrib: cut(p.contrib, 500)
   };
   save();
   return { ok: true };
@@ -453,7 +457,8 @@ function actAdminEdit(d) {
   const u = db.users[e], old = u.p || {};
   const nm = cut(p.name, 60);
   if (nm.length >= 2) u.name = nm;
-  u.p = { main: MAINS.includes(p.main) ? p.main : '', av: old.av || '', school: cut(p.school, 60), country: cut(p.country, 40), city: cut(p.city, 40), about: cut(p.about, 200) };
+  u.p = { main: MAINS.includes(p.main) ? p.main : '', av: old.av || '', school: cut(p.school, 60), country: cut(p.country, 40), city: cut(p.city, 40), about: cut(p.about, 500),
+    cls: p.cls === undefined ? (old.cls || '') : cut(p.cls, 10), org: p.org === undefined ? (old.org || '') : cut(p.org, 80), contrib: p.contrib === undefined ? (old.contrib || '') : cut(p.contrib, 500) };
   u.aed = Date.now(); /* метка: клиент участника подхватит правку администратора */
   save();
   return { ok: true };
@@ -478,7 +483,7 @@ function actAdminReset(d) {
   const what = String(d.what || '');
   if (what === 'olymp') {
     const o = db.olymp[e], sub = String(d.subj || 'all');
-    if (o && o.res) { if (sub === 'all') o.res = {}; else if (OL_SUBJ.includes(sub)) delete o.res[sub]; }
+    if (o && o.res) { if (sub === 'all') o.res = {}; else if (OL_SUBJ.includes(sub)) Object.keys(o.res).forEach((k) => { if (k === sub || k.endsWith(':' + sub)) delete o.res[k]; }); }
   } else if (what === 'streak') { delete db.streak[e]; db.ep[e] = (db.ep[e] || 0) + 1; }
   else if (what === 'prog') { delete db.prog[e]; db.ep[e] = (db.ep[e] || 0) + 1; }
   else return { ok: false, error: 'invalid' };
