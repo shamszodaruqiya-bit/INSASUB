@@ -223,7 +223,7 @@ function actMagic(token, email) {
 /* ---------- сессии, профили, сообщения, статус «в сети» ---------- */
 const uid = (email) => crypto.createHash('sha256').update('infasub:' + email).digest('hex').slice(0, 12);
 const maskEmail = (e) => { const [a, d] = e.split('@'); return a.slice(0, 2) + '***@' + d; };
-const MAINS = ['inf', 'alg', 'geo', 'phy', 'che', 'bio'];
+const MAINS = ['inf', 'alg', 'geo', 'phy', 'che', 'bio', 'lit', 'tjk', 'rus', 'eng', 'gog', 'his', 'whi', 'law'];
 function newToken(email) {
   const t = crypto.randomBytes(24).toString('hex');
   db.sess[t] = { email, t: Date.now() };
