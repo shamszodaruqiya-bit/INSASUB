@@ -62,8 +62,8 @@ const REST_URL = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_
 const REST_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
 const USE_REST = !!(REST_URL && REST_TOKEN);
 const PREFIX = process.env.DB_PREFIX || 'infasub:';
-const SHARDS = ['users', 'codes', 'magic', 'fails', 'ms', 'sess', 'msgs', 'streak', 'olymp', 'prog', 'ep'];
-let db = { users: {}, codes: {}, magic: {}, fails: {}, ms: {}, sess: {}, msgs: [], streak: {}, olymp: {}, prog: {}, ep: {} };
+const SHARDS = ['users', 'codes', 'magic', 'fails', 'ms', 'sess', 'msgs', 'streak', 'olymp', 'prog', 'ep', 'contribs'];
+let db = { users: {}, codes: {}, magic: {}, fails: {}, ms: {}, sess: {}, msgs: [], streak: {}, olymp: {}, prog: {}, ep: {}, contribs: {} };
 const seen = {}; /* email -> время последней активности (в памяти) */
 const SESS_TTL = 60 * 24 * 3600 * 1000;
 const lastSaved = {};
@@ -472,6 +472,7 @@ function actAdminDelete(d) {
   delete db.users[e]; delete db.streak[e]; delete db.olymp[e]; delete db.prog[e]; delete db.ep[e]; delete db.fails[e]; delete db.ms[e]; delete seen[e];
   for (const k in db.sess) if (db.sess[k].email === e) delete db.sess[k];
   db.msgs = db.msgs.filter((m) => m.from !== id && m.to !== id);
+  for (const k in db.contribs) if (db.contribs[k].by === id) delete db.contribs[k];
   save();
   return { ok: true };
 }
@@ -557,6 +558,63 @@ function reply(res, code, obj) {
   res.end(JSON.stringify(obj));
 }
 
+/* ===== Вклад: публикации участников, оценки (1–5 звёзд) и голоса ▲/▼ ===== */
+function contribOut(c, myId, ids) {
+  const e = ids[c.by], u = e ? db.users[e] : null, p = u ? (u.p || {}) : {};
+  const rs = Object.values(c.r || {}), us = Object.values(c.u || {});
+  return {
+    id: c.id, by: c.by, name: u ? u.name : '—', av: p.av || '', main: p.main || '', subj: c.s || '', text: c.text, t: c.t,
+    avg: rs.length ? Math.round(rs.reduce((a, b) => a + b, 0) / rs.length * 10) / 10 : 0, cnt: rs.length,
+    net: us.reduce((a, b) => a + b, 0), my: (myId && c.r && c.r[myId]) || 0, myu: (myId && c.u && c.u[myId]) || 0
+  };
+}
+function actContribList(d) {
+  const me = authTok(d), myId = me ? uid(me) : '', ids = idMap();
+  const list = Object.values(db.contribs).filter((c) => ids[c.by]).sort((a, b) => b.t - a.t).slice(0, 300).map((c) => contribOut(c, myId, ids));
+  return { ok: true, list, me: myId, admin: !!me && isAdmin(me) };
+}
+function actContribAdd(d) {
+  const me = authTok(d);
+  if (!me) return { ok: false, error: 'auth' };
+  const myId = uid(me), text = String(d.text || '').trim().slice(0, 600);
+  if (text.length < 5) return { ok: false, error: 'invalid' };
+  const now = Date.now();
+  if (Object.values(db.contribs).filter((c) => c.by === myId && now - c.t < 86400000).length >= 5) return { ok: false, error: 'wait' };
+  const c = { id: crypto.randomBytes(6).toString('hex'), by: myId, s: OL_SUBJ.includes(d.subj) ? d.subj : '', text, t: now, r: {}, u: {} };
+  db.contribs[c.id] = c;
+  const keys = Object.keys(db.contribs);
+  if (keys.length > 1500) keys.sort((a, b) => db.contribs[a].t - db.contribs[b].t).slice(0, keys.length - 1500).forEach((k) => delete db.contribs[k]);
+  save();
+  return { ok: true, item: contribOut(c, myId, idMap()) };
+}
+function actContribVote(d) {
+  const me = authTok(d);
+  if (!me) return { ok: false, error: 'auth' };
+  const myId = uid(me), c = db.contribs[String(d.id || '')];
+  if (!c) return { ok: false, error: 'invalid' };
+  if (c.by === myId) return { ok: false, error: 'own' };
+  c.r = c.r || {}; c.u = c.u || {};
+  const v = Math.trunc(Number(d.v) || 0);
+  if (d.kind === 'star') {
+    if (v < 0 || v > 5) return { ok: false, error: 'invalid' };
+    if (v) c.r[myId] = v; else delete c.r[myId];
+  } else if (d.kind === 'up') {
+    if (v === 1 || v === -1) c.u[myId] = v; else delete c.u[myId];
+  } else return { ok: false, error: 'invalid' };
+  save();
+  return { ok: true, item: contribOut(c, myId, idMap()) };
+}
+function actContribDel(d) {
+  const me = authTok(d);
+  if (!me) return { ok: false, error: 'auth' };
+  const c = db.contribs[String(d.id || '')];
+  if (!c) return { ok: false, error: 'invalid' };
+  if (c.by !== uid(me) && !isAdmin(me)) return { ok: false, error: 'forbidden' };
+  delete db.contribs[c.id];
+  save();
+  return { ok: true };
+}
+
 const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
   if (req.method === 'GET') return reply(res, 200, { ok: true, service: 'infasub-api', ai: !!AI_KEY, storage: USE_REST ? 'remote' : 'file', ready: loaded });
@@ -592,6 +650,10 @@ const server = http.createServer((req, res) => {
         case 'admin_edit': out = actAdminEdit(d); break;
         case 'admin_delete': out = actAdminDelete(d); break;
         case 'admin_reset': out = actAdminReset(d); break;
+        case 'contrib_list': out = actContribList(d); break;
+        case 'contrib_add': out = actContribAdd(d); break;
+        case 'contrib_vote': out = actContribVote(d); break;
+        case 'contrib_del': out = actContribDel(d); break;
         case 'ai_chat':    out = await actAi(d); break;
         default:           out = { ok: false, error: 'invalid' };
       }
