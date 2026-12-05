@@ -358,10 +358,9 @@ function actPublicUsers() {
   const users = Object.keys(db.users).map((e) => {
     const u = db.users[e], p = u.p || {};
     return {
-      id: uid(e), name: u.name, em: maskEmail(e), main: p.main || '', av: p.av || '', school: p.school || '',
-      country: p.country || '', city: p.city || '', created: u.created || 0, adm: isAdmin(e),
+      id: uid(e), name: u.name, em: maskEmail(e), main: p.main || '', av: p.av || '', created: u.created || 0, adm: isAdmin(e),
       ago: seen[e] ? Math.round((now - seen[e]) / 1000) : null
-    };
+    }; /* без школы, города и страны: полные данные видят только вошедшие участники */
   });
   return { ok: true, users, now };
 }
