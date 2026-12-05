@@ -581,6 +581,37 @@ textarea.fld{resize:vertical;font-family:inherit}
 .avm.big svg{animation:avbob 4.5s ease-in-out infinite}
 @keyframes avbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
 .avb{transition:transform .15s}.avb:hover{transform:translateY(-2px) scale(1.05)}
+/* profile redesign */
+.pfc{background-image:radial-gradient(circle at 88% 0%,rgba(255,255,255,.22),transparent 45%),radial-gradient(circle at 0% 100%,rgba(0,0,0,.2),transparent 50%)}
+.pfc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 14px,transparent 14px 22px);opacity:.55;pointer-events:none}
+.pfc{padding-top:calc(30px + env(safe-area-inset-top,0px));padding-bottom:26px}
+.pfc .avm.big{width:92px;height:92px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 0 8px rgba(255,255,255,.18),0 10px 26px rgba(0,0,0,.3)}
+.pfbody{padding-top:16px;gap:14px}.pfcol{gap:14px}
+.pfinfo h3{font-size:.95rem;margin-bottom:8px}
+.pfirows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pfir{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.pfir i{font-style:normal;font-size:1.15rem;width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pfir span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.pfir small{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pfir b{font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfir b.nil{color:var(--muted);font-weight:400}
+.pfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.pfgrid label{min-width:0}
+.pfgrid label:nth-child(6){order:8;grid-column:1/-1}
+@media (max-width:520px){.pfgrid,.pfirows{grid-template-columns:1fr}}
+@media (max-width:820px){.pfbody{grid-template-columns:minmax(0,1fr)}}
+.pfcol,.pfcard{min-width:0}
+.ov.full{overflow-x:hidden}
+.pfcard #avpick .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.pfcard #avpick .chip{flex:none}
+.pfcard .mainchips{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.pfcard .mainb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pfcard .avgrid{max-width:none;grid-template-columns:repeat(6,48px);gap:8px}
+.pfcard .avb{width:48px;height:48px;border-radius:50%}
+.pfcard{border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.pfcard h3{display:flex;align-items:center;gap:8px}
+.pfcard h3::before{content:"";width:4px;height:1em;border-radius:2px;background:var(--accent)}
+.pfir b .cfl{display:inline-flex!important;vertical-align:middle;margin:0 6px 0 0!important}.pfir b .cfn{vertical-align:middle}
+.pfir b{display:flex;align-items:center}
 /* compact profile form */
 .pfcard{padding:14px 16px}
 .pfcard .avlab{font-size:.78rem;font-weight:600;letter-spacing:.02em;margin:12px 0 6px}
@@ -2379,6 +2410,10 @@ function pickInner(){
   var g=[0,1,2,3,4,5].map(function(v){var c=pendTab+':'+v;return '<button type="button" class="avb" data-avp="'+c+'" aria-pressed="'+(c===pendAv)+'">'+avSvg(c)+'</button>'}).join('');
   return '<div class="chips" style="margin-bottom:10px">'+tabs+'</div><div class="avgrid">'+g+'</div>';
 }
+function infoHtml(u,dt){
+  var rows=[['🌍',at('country_l'),u.country?cflagName(u.country):''],['🎓',at('cls_l'),u.cls?esc(u.cls):''],['🏫',at('school_l'),u.school?esc(u.school):''],['🏢',at('org_l'),u.org?esc(u.org):''],['📍',at('city_l'),u.city?esc(u.city):''],['📅',at('since'),esc(dt)]];
+  return '<h3>'+esc(at('prof_t'))+'</h3><div class="pfirows">'+rows.map(function(r){return '<div class="pfir"><i>'+r[0]+'</i><span><small>'+esc(r[1])+'</small><b'+(r[2]?'':' class="nil"')+'>'+(r[2]||'—')+'</b></span></div>'}).join('')+'</div>';
+}
 function pickerHtml(){return '<div class="avlab">'+esc(at('avatar_l'))+'</div><div id="avpick">'+pickInner()+'</div>'}
 function mainHtml(){
   return '<div class="avlab">'+esc(at('main_l'))+'</div><div class="mainchips" id="mainchips">'+AVN.map(function(id){var x=subj(id);
@@ -2602,15 +2637,15 @@ function openAuth(mode){
     var meta=[];if(u.country)meta.push(cflagName(u.country));if(u.cls)meta.push('🎓 '+esc(at('cls_l'))+' '+esc(u.cls));if(u.school)meta.push('🏫 '+esc(u.school));if(u.org)meta.push('🏢 '+esc(u.org));if(u.city)meta.push('📍 '+esc(u.city));
     h+='<div class="pfc" id="pfcover" style="background:'+pfBg(pendAv)+'">'+bgAnim(pendMain)+'<div class="pfin"><div id="avcur">'+avHtml({av:pendAv,login:u.login},true)+'</div>'+
       '<div class="pft"><h2 id="pfname">'+esc(u.name)+'</h2><div class="pfem">'+esc(u.login)+'</div>'+
-      '<div class="pfpills"><span>⭐ '+esc(at('st_level'))+' '+r.lv+' · '+r.xp+' '+esc(at('st_xp'))+'</span>'+(u.main&&subj(u.main)?'<span>🎯 '+esc(at('main_l'))+': '+esc(tr(subj(u.main).name))+'</span>':'')+'<span>📅 '+esc(at('since'))+': '+esc(dt)+'</span>'+meta.map(function(m){return '<span>'+m+'</span>'}).join('')+'</div>'+
+      '<div class="pfpills"><span>⭐ '+esc(at('st_level'))+' '+r.lv+' · '+r.xp+' '+esc(at('st_xp'))+'</span>'+(u.main&&subj(u.main)?'<span>🎯 '+esc(at('main_l'))+': '+esc(tr(subj(u.main).name))+'</span>':'')+'</div>'+
       (u.about?'<p class="pfabout">'+esc(u.about)+'</p>':'')+(u.contrib?'<p class="pfabout"><b>'+esc(at('contrib_l'))+':</b> '+esc(u.contrib)+'</p>':'')+'</div></div></div>'+
-      '<div class="pfbody"><div class="pfcol"><div class="pfcard" id="pf-inbox">'+msInbox(u)+'</div><div class="pfcard">'+statsHtml()+'</div><div class="pfcard">'+achHtml(r)+'</div></div>'+
+      '<div class="pfbody"><div class="pfcol"><div class="pfcard pfinfo">'+infoHtml(u,dt)+'</div><div class="pfcard" id="pf-inbox">'+msInbox(u)+'</div><div class="pfcard">'+statsHtml()+'</div><div class="pfcard">'+achHtml(r)+'</div></div>'+
       '<div class="pfcol"><form id="profform" class="pfcard" novalidate><h3>'+esc(at('pf_edit'))+'</h3>'+mainHtml()+pickerHtml()+
-      '<label>'+esc(at('name'))+'<input class="fld" id="p-name" maxlength="60" value="'+esc(u.name)+'"></label>'+
+      '<div class="pfgrid">'+'<label>'+esc(at('name'))+'<input class="fld" id="p-name" maxlength="60" value="'+esc(u.name)+'"></label>'+
       '<label>'+esc(at('email_l'))+'<input class="fld" value="'+esc(u.login)+'" readonly></label>'+
       '<label>'+esc(at('school_l'))+'<input class="fld" id="p-school" maxlength="60" value="'+esc(u.school)+'"></label>'+'<label>'+esc(at('cls_l'))+clsSel('p-cls',u.cls)+'</label>'+'<label>'+esc(at('org_l'))+'<input class="fld" id="p-org" maxlength="80" value="'+esc(u.org)+'"></label>'+
       '<label>'+esc(at('country_l'))+countrySel('p-country',u.country)+'</label>'+
-      '<label>'+esc(at('city_l'))+'<input class="fld" id="p-city" maxlength="40" value="'+esc(u.city)+'"></label>'+
+      '<label>'+esc(at('city_l'))+'<input class="fld" id="p-city" maxlength="40" value="'+esc(u.city)+'"></label>'+'</div>'+
       '<label>'+esc(at('about_l'))+'<textarea class="fld" id="p-about" maxlength="500" rows="3" placeholder="'+esc(at('about_ph'))+'">'+esc(u.about)+'</textarea></label>'+'<label>'+esc(at('contrib_l'))+'<textarea class="fld" id="p-contrib" maxlength="500" rows="3" placeholder="'+esc(at('contrib_ph'))+'">'+esc(u.contrib)+'</textarea></label>'+
       '<div class="aerr" id="p-msg" role="status"></div><button type="submit" class="pbtn">'+esc(at('save'))+'</button></form>'+
       '<button type="button" class="pbtn sec" data-logout>'+esc(at('logout'))+'</button></div></div>';
