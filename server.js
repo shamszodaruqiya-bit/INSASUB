@@ -571,7 +571,19 @@ function contribOut(c, myId, ids) {
 function actContribList(d) {
   const me = authTok(d), myId = me ? uid(me) : '', ids = idMap();
   const list = Object.values(db.contribs).filter((c) => ids[c.by]).sort((a, b) => b.t - a.t).slice(0, 300).map((c) => contribOut(c, myId, ids));
-  return { ok: true, list, me: myId, admin: !!me && isAdmin(me) };
+  /* таблица лидеров: 1 очко за вклад + сумма звёзд + сумма голосов ▲/▼ */
+  const agg = {};
+  for (const c of Object.values(db.contribs)) {
+    if (!ids[c.by]) continue;
+    const a = agg[c.by] || (agg[c.by] = { n: 0, st: 0, sc: 0, net: 0 });
+    const rs = Object.values(c.r || {});
+    a.n++; a.st += rs.reduce((x, y) => x + y, 0); a.sc += rs.length; a.net += Object.values(c.u || {}).reduce((x, y) => x + y, 0);
+  }
+  const top = Object.keys(agg).map((id) => {
+    const a = agg[id], u = db.users[ids[id]], p = u.p || {};
+    return { id, name: u.name, av: p.av || '', main: p.main || '', country: p.country || '', n: a.n, avg: a.sc ? Math.round(a.st / a.sc * 10) / 10 : 0, votes: a.sc, pts: a.n + a.st + a.net };
+  }).sort((x, y) => y.pts - x.pts || y.avg - x.avg || y.n - x.n).slice(0, 10);
+  return { ok: true, list, top, me: myId, admin: !!me && isAdmin(me) };
 }
 function actContribAdd(d) {
   const me = authTok(d);

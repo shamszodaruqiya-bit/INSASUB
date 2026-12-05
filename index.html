@@ -621,6 +621,20 @@ textarea.fld{resize:vertical;font-family:inherit}
 .cbv:disabled,.cbst:disabled{cursor:not-allowed;opacity:.45}
 .cbavg{color:var(--muted);font-size:.78rem}
 .cbempty{text-align:center;padding:34px 16px;color:var(--muted);max-width:760px;border:2px dashed var(--line);border-radius:16px}.cbempty span{font-size:2.2rem}
+/* contributions leaderboard */
+.cbwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.cbmain{min-width:0}.cbmain .cbbox,.cbmain .cblist,.cbmain .cbempty{max-width:none}
+.cbaside{position:sticky;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:16px;background-image:linear-gradient(180deg,color-mix(in srgb,#f5b301 14%,transparent),transparent 90px)}
+.cbaside h3{font-size:1rem;margin:0 0 10px}
+.cbll{display:grid;gap:6px}
+.cbl{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background .15s}
+.cbl:hover{background:var(--soft)}.cbl.me{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.cbk{width:24px;text-align:center;font-weight:700;font-size:1rem;flex:none;color:var(--muted)}
+.cbl .uav,.cbl .avm{width:32px;height:32px;flex:none;border-radius:50%}
+.cbn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.cbn b{font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cbn small{font-size:.7rem;color:var(--muted)}
+.cbp{display:flex;flex-direction:column;align-items:flex-end;font-weight:700;font-size:1rem;line-height:1.1}.cbp small{font-size:.62rem;color:var(--muted);font-weight:400}
+.cbln{font-size:.72rem;color:var(--muted);margin:10px 0 0}
+@media (max-width:900px){.cbwrap{grid-template-columns:minmax(0,1fr)}.cbaside{position:static;order:-1;margin-top:8px}}
 /* profile redesign */
 .pfc{background-image:radial-gradient(circle at 88% 0%,rgba(255,255,255,.22),transparent 45%),radial-gradient(circle at 0% 100%,rgba(0,0,0,.2),transparent 50%)}
 .pfc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 14px,transparent 14px 22px);opacity:.55;pointer-events:none}
@@ -1908,11 +1922,11 @@ function noteHtml(id){
 }
 
 /* ===== Contributions: people post what they did; others rate it ===== */
-var CTX={ru:{sub:'Расскажите, что вы сделали или хотите сделать для сайта и сообщества. Участники могут поставить оценку и проголосовать.',ph:'Например: добавил задачи по геометрии, помог одноклассникам с алгеброй…',subj:'Предмет',all:'Общий вклад',post:'Опубликовать',need:'Войдите, чтобы публиковать вклад и ставить оценки.',login:'Войти',top:'Лучшие',nw:'Новые',none:'Пока нет вкладов. Станьте первым!',del:'Удалить',own:'Нельзя оценивать свой вклад',ok:'Вклад опубликован ✓',net:'Нет связи с сервером',wait:'Слишком много публикаций за сутки',short:'Напишите хотя бы 5 символов',load:'Загрузка…',votes:'оценок',up:'Повысить',down:'Понизить',you:'Вы',rate:'Оценка'},
-tg:{sub:'Нависед, ки барои сайт ва ҷомеа чӣ кардаед ё мехоҳед кард. Иштирокчиён метавонанд баҳо диҳанд ва овоз диҳанд.',ph:'Масалан: масъалаҳои геометрия илова кардам…',subj:'Фан',all:'Саҳми умумӣ',post:'Нашр кардан',need:'Барои нашр ва баҳодиҳӣ ворид шавед.',login:'Ворид шудан',top:'Беҳтарин',nw:'Нав',none:'Ҳоло саҳм нест. Аввалин шавед!',del:'Нест кардан',own:'Саҳми худро баҳо дода намешавад',ok:'Саҳм нашр шуд ✓',net:'Бо сервер пайваст нашуд',wait:'Дар як шабонарӯз хеле зиёд нашр шуд',short:'Ақалан 5 аломат нависед',load:'Бор мешавад…',votes:'баҳо',up:'Боло бурдан',down:'Поин овардан',you:'Шумо',rate:'Баҳо'},
-en:{sub:'Tell us what you did or want to do for the site and the community. Members can rate it and vote.',ph:'For example: added geometry problems, helped classmates with algebra…',subj:'Subject',all:'General contribution',post:'Publish',need:'Sign in to post a contribution and rate others.',login:'Sign in',top:'Top rated',nw:'Newest',none:'No contributions yet. Be the first!',del:'Delete',own:'You cannot rate your own contribution',ok:'Contribution published ✓',net:'Cannot reach the server',wait:'Too many posts today',short:'Write at least 5 characters',load:'Loading…',votes:'ratings',up:'Upvote',down:'Downvote',you:'You',rate:'Rating'}};
+var CTX={ru:{sub:'Расскажите, что вы сделали или хотите сделать для сайта и сообщества. Участники могут поставить оценку и проголосовать.',ph:'Например: добавил задачи по геометрии, помог одноклассникам с алгеброй…',subj:'Предмет',all:'Общий вклад',post:'Опубликовать',need:'Войдите, чтобы публиковать вклад и ставить оценки.',login:'Войти',top:'Лучшие',nw:'Новые',none:'Пока нет вкладов. Станьте первым!',del:'Удалить',own:'Нельзя оценивать свой вклад',ok:'Вклад опубликован ✓',net:'Нет связи с сервером',wait:'Слишком много публикаций за сутки',short:'Напишите хотя бы 5 символов',load:'Загрузка…',votes:'оценок',up:'Повысить',down:'Понизить',you:'Вы',rate:'Оценка',lead:'Таблица лидеров',leadn:'1 очко за вклад + звёзды + голоса ▲/▼',pts:'очк.',posts:'вкладов',leadnone:'Пока никого. Опубликуйте первый вклад!'},
+tg:{sub:'Нависед, ки барои сайт ва ҷомеа чӣ кардаед ё мехоҳед кард. Иштирокчиён метавонанд баҳо диҳанд ва овоз диҳанд.',ph:'Масалан: масъалаҳои геометрия илова кардам…',subj:'Фан',all:'Саҳми умумӣ',post:'Нашр кардан',need:'Барои нашр ва баҳодиҳӣ ворид шавед.',login:'Ворид шудан',top:'Беҳтарин',nw:'Нав',none:'Ҳоло саҳм нест. Аввалин шавед!',del:'Нест кардан',own:'Саҳми худро баҳо дода намешавад',ok:'Саҳм нашр шуд ✓',net:'Бо сервер пайваст нашуд',wait:'Дар як шабонарӯз хеле зиёд нашр шуд',short:'Ақалан 5 аломат нависед',load:'Бор мешавад…',votes:'баҳо',up:'Боло бурдан',down:'Поин овардан',you:'Шумо',rate:'Баҳо',lead:'Ҷадвали пешсафон',leadn:'1 хол барои саҳм + ситораҳо + овозҳои ▲/▼',pts:'хол',posts:'саҳм',leadnone:'Ҳоло касе нест. Аввалин саҳмро нашр кунед!'},
+en:{sub:'Tell us what you did or want to do for the site and the community. Members can rate it and vote.',ph:'For example: added geometry problems, helped classmates with algebra…',subj:'Subject',all:'General contribution',post:'Publish',need:'Sign in to post a contribution and rate others.',login:'Sign in',top:'Top rated',nw:'Newest',none:'No contributions yet. Be the first!',del:'Delete',own:'You cannot rate your own contribution',ok:'Contribution published ✓',net:'Cannot reach the server',wait:'Too many posts today',short:'Write at least 5 characters',load:'Loading…',votes:'ratings',up:'Upvote',down:'Downvote',you:'You',rate:'Rating',lead:'Leaderboard',leadn:'1 point per post + stars + ▲/▼ votes',pts:'pts',posts:'posts',leadnone:'Nobody yet. Publish the first contribution!'}};
 function CT(){return CTX[lang]||CTX.ru}
-var CB={list:null,me:'',admin:false,sort:'top',err:false,at:0,busy:false};
+var CB={top:[],list:null,me:'',admin:false,sort:'top',err:false,at:0,busy:false};
 function cbIn(){return !!sessionLogin()&&!!tokGet()}
 function cbScore(c){return (c.avg*c.cnt+3*3)/(c.cnt+3)+c.net*.15}
 function cbRows(){
@@ -1929,20 +1943,27 @@ function cbRows(){
       '<p class="cbt">'+esc(c.text)+'</p><div class="cbf"><span class="cbvote"><button type="button" class="cbv'+(c.myu===1?' on':'')+'" data-cbu="'+c.id+':1" aria-label="'+esc(T.up)+'"'+(own?' disabled':'')+'>▲</button><b>'+(c.net>0?'+':'')+c.net+'</b><button type="button" class="cbv'+(c.myu===-1?' on':'')+'" data-cbu="'+c.id+':-1" aria-label="'+esc(T.down)+'"'+(own?' disabled':'')+'>▼</button></span><span class="cbstars">'+st+'</span><small class="cbavg">'+(c.cnt?'★ '+c.avg.toFixed(1)+' · '+c.cnt+' '+esc(T.votes):'—')+'</small></div></article>';
   }).join('')+'</div>';
 }
+function cbLead(){
+  var T=CT(),md=['🥇','🥈','🥉'];
+  var rows=CB.top&&CB.top.length?CB.top.map(function(u,i){
+    return '<div class="cbl'+(u.id===CB.me?' me':'')+'" data-uprof="'+esc(u.id)+'" role="button" tabindex="0"><span class="cbk">'+(md[i]||(i+1))+'</span><span class="uav">'+avHtml({av:u.av,main:u.main,login:u.id},true)+'</span><span class="cbn"><b>'+esc(u.name)+'</b><small>'+u.n+' '+esc(T.posts)+(u.votes?' · ★ '+u.avg.toFixed(1):'')+'</small></span><span class="cbp">'+u.pts+'<small>'+esc(T.pts)+'</small></span></div>';
+  }).join(''):'<p class="cbln">'+esc(T.leadnone)+'</p>';
+  return '<h3>🏆 '+esc(T.lead)+'</h3><div class="cbll">'+rows+'</div><p class="cbln">'+esc(T.leadn)+'</p>';
+}
 function cbComposer(){
   var T=CT();
   if(!cbIn())return '<div class="cbbox cbneed"><p>'+esc(T.need)+'</p><button type="button" class="pbtn" data-auth-open>'+esc(T.login)+'</button></div>';
   return '<div class="cbbox"><textarea class="fld" id="cb-text" maxlength="600" rows="3" placeholder="'+esc(T.ph)+'"></textarea><div class="cbrow"><select class="fld" id="cb-subj"><option value="">'+esc(T.all)+'</option>'+SUBJECTS.map(function(x){return '<option value="'+x.id+'">'+esc(tr(x.name))+'</option>'}).join('')+'</select><button type="button" class="pbtn" id="cb-post">'+esc(T.post)+'</button></div></div>';
 }
 function cbSortBar(){var T=CT();return '<div class="cbsort"><button type="button" class="chip" data-cbsort="top" aria-pressed="'+(CB.sort==='top')+'">'+esc(T.top)+'</button><button type="button" class="chip" data-cbsort="new" aria-pressed="'+(CB.sort==='new')+'">'+esc(T.nw)+'</button></div>'}
-function cbRefresh(){if(view!=='contrib')return;var b=document.getElementById('cbrows');if(b)b.innerHTML=cbRows();var s=document.getElementById('cbsortbar');if(s)s.innerHTML=cbSortBar();}
+function cbRefresh(){if(view!=='contrib')return;var b=document.getElementById('cbrows');if(b)b.innerHTML=cbRows();var s=document.getElementById('cbsortbar');if(s)s.innerHTML=cbSortBar();var ld=document.getElementById('cblead');if(ld)ld.innerHTML=cbLead();}
 function cbLoad(){
   if(!AUTH_API||CB.busy)return;CB.busy=true;
-  api('contrib_list',{token:tokGet()}).then(function(r){CB.busy=false;if(r&&r.ok){CB.list=r.list;CB.me=r.me;CB.admin=!!r.admin;CB.err=false;CB.at=Date.now();}else CB.err=true;cbRefresh();}).catch(function(){CB.busy=false;CB.err=true;cbRefresh();});
+  api('contrib_list',{token:tokGet()}).then(function(r){CB.busy=false;if(r&&r.ok){CB.list=r.list;CB.top=r.top||[];CB.me=r.me;CB.admin=!!r.admin;CB.err=false;CB.at=Date.now();}else CB.err=true;cbRefresh();}).catch(function(){CB.busy=false;CB.err=true;cbRefresh();});
 }
 function viewContrib(){
   if(!CB.list||Date.now()-CB.at>20000)setTimeout(cbLoad,0);
-  return head(ui('t_contrib'),CT().sub,'WALL','green')+'<div id="cbcomp">'+cbComposer()+'</div><div id="cbsortbar">'+cbSortBar()+'</div><div id="cbrows">'+cbRows()+'</div>';
+  return head(ui('t_contrib'),CT().sub,'WALL','green')+'<div class="cbwrap"><div class="cbmain"><div id="cbcomp">'+cbComposer()+'</div><div id="cbsortbar">'+cbSortBar()+'</div><div id="cbrows">'+cbRows()+'</div></div><aside class="cbaside" id="cblead">'+cbLead()+'</aside></div>';
 }
 function cbPut(it){if(!CB.list||!it)return;for(var i=0;i<CB.list.length;i++)if(CB.list[i].id===it.id){CB.list[i]=it;return}CB.list.unshift(it)}
 document.addEventListener('click',function(e){
@@ -1955,16 +1976,16 @@ document.addEventListener('click',function(e){
     if(tx.value.trim().length<5){toast(T.short);return;}
     t.disabled=true;
     api('contrib_add',{token:tokGet(),text:tx.value.trim(),subj:sj?sj.value:''}).then(function(r){t.disabled=false;
-      if(r&&r.ok){cbPut(r.item);tx.value='';CB.sort='new';toast(T.ok);cbRefresh();}else toast(r&&r.error==='wait'?T.wait:T.net);
+      if(r&&r.ok){cbPut(r.item);tx.value='';CB.sort='new';toast(T.ok);cbRefresh();cbLoad();}else toast(r&&r.error==='wait'?T.wait:T.net);
     }).catch(function(){t.disabled=false;toast(T.net)});return;
   }
   if(t.hasAttribute('data-cbdel')){
-    api('contrib_del',{token:tokGet(),id:t.getAttribute('data-cbdel')}).then(function(r){if(r&&r.ok){CB.list=CB.list.filter(function(c){return c.id!==t.getAttribute('data-cbdel')});cbRefresh();}else toast(T.net)}).catch(function(){toast(T.net)});return;
+    api('contrib_del',{token:tokGet(),id:t.getAttribute('data-cbdel')}).then(function(r){if(r&&r.ok){CB.list=CB.list.filter(function(c){return c.id!==t.getAttribute('data-cbdel')});cbRefresh();cbLoad();}else toast(T.net)}).catch(function(){toast(T.net)});return;
   }
   var isS=t.hasAttribute('data-cbs');p=t.getAttribute(isS?'data-cbs':'data-cbu').split(':');
   var cur=CB.list.filter(function(c){return c.id===p[0]})[0],v=+p[1];if(!cur)return;
   if(isS&&cur.my===v)v=0;if(!isS&&cur.myu===v)v=0;
-  api('contrib_vote',{token:tokGet(),id:p[0],kind:isS?'star':'up',v:v}).then(function(r){if(r&&r.ok){cbPut(r.item);cbRefresh();}else toast(r&&r.error==='own'?T.own:T.net)}).catch(function(){toast(T.net)});
+  api('contrib_vote',{token:tokGet(),id:p[0],kind:isS?'star':'up',v:v}).then(function(r){if(r&&r.ok){cbPut(r.item);cbRefresh();cbLoad();}else toast(r&&r.error==='own'?T.own:T.net)}).catch(function(){toast(T.net)});
 });
 
 function viewUsers(){
