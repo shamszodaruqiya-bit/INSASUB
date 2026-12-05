@@ -552,12 +552,11 @@ textarea.fld{resize:vertical;font-family:inherit}
 @media (max-width:820px){.pfbody{grid-template-columns:1fr}}
 .pfcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .pfcard h3{font-size:1.05rem;margin-bottom:10px}
-.pfcard form label,form.pfcard label{display:block;margin-top:20px;font-size:.88rem;font-weight:600;color:var(--fg)}
-.pfcard .fld,form.pfcard .fld{margin-top:6px;margin-bottom:0}
-.pfcard .csel{margin-top:6px}
+.pfcard form label,form.pfcard label{display:block;margin-top:12px;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.pfcard .fld,form.pfcard .fld{margin-top:4px;margin-bottom:0;padding:8px 10px;font-size:.92rem;border-radius:8px}
+.pfcard .csel{margin-top:4px}
 .pfcard .csel .fld{margin-top:0}
-.pfcard .cname{display:block;margin-top:6px;font-weight:400;color:var(--muted)}
-.mainchips{max-height:none}
+.pfcard .cname{display:block;margin-top:4px;font-weight:400;color:var(--muted)}
 .pfcard .stats{border:0;background:none;padding:0;margin:0}
 .achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
 .ach{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft);display:flex;flex-direction:column;gap:2px}
@@ -582,6 +581,22 @@ textarea.fld{resize:vertical;font-family:inherit}
 .avm.big svg{animation:avbob 4.5s ease-in-out infinite}
 @keyframes avbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
 .avb{transition:transform .15s}.avb:hover{transform:translateY(-2px) scale(1.05)}
+/* compact profile form */
+.pfcard{padding:14px 16px}
+.pfcard .avlab{font-size:.78rem;font-weight:600;letter-spacing:.02em;margin:12px 0 6px}
+.pfcard .mainchips{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin-bottom:8px}
+.pfcard .mainb{padding:4px 8px;gap:6px;min-height:36px;border-width:1.5px;border-radius:10px}
+.pfcard .mainb .avm{width:26px;height:26px;border-radius:50%}
+.pfcard .mainb b{font-size:.74rem;line-height:1.15}
+.pfcard .mainprev{min-height:72px;margin-bottom:8px;border-radius:10px}
+.pfcard .mainprev .mpt{padding:8px 12px}
+.pfcard .mainprev .mpt b{font-size:.95rem}.pfcard .mainprev .mpt span{font-size:.76rem}
+.pfcard #avpick .chips{gap:4px;margin-bottom:8px!important}
+.pfcard #avpick .chip{padding:3px 9px;font-size:.72rem;min-height:0}
+.pfcard .avgrid{grid-template-columns:repeat(6,minmax(0,1fr));max-width:300px;gap:6px}
+.pfcard .avb{border-radius:50%;min-height:0}
+.pfcard textarea.fld{min-height:0}
+.pfcard .pbtn{margin-top:14px}
 
 .sbg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;--k:var(--c,var(--accent))}
 .pfc .sbg{--k:#fff}
@@ -2596,7 +2611,7 @@ function openAuth(mode){
       '<label>'+esc(at('school_l'))+'<input class="fld" id="p-school" maxlength="60" value="'+esc(u.school)+'"></label>'+'<label>'+esc(at('cls_l'))+clsSel('p-cls',u.cls)+'</label>'+'<label>'+esc(at('org_l'))+'<input class="fld" id="p-org" maxlength="80" value="'+esc(u.org)+'"></label>'+
       '<label>'+esc(at('country_l'))+countrySel('p-country',u.country)+'</label>'+
       '<label>'+esc(at('city_l'))+'<input class="fld" id="p-city" maxlength="40" value="'+esc(u.city)+'"></label>'+
-      '<label>'+esc(at('about_l'))+'<textarea class="fld" id="p-about" maxlength="500" rows="4" placeholder="'+esc(at('about_ph'))+'">'+esc(u.about)+'</textarea></label>'+'<label>'+esc(at('contrib_l'))+'<textarea class="fld" id="p-contrib" maxlength="500" rows="4" placeholder="'+esc(at('contrib_ph'))+'">'+esc(u.contrib)+'</textarea></label>'+
+      '<label>'+esc(at('about_l'))+'<textarea class="fld" id="p-about" maxlength="500" rows="3" placeholder="'+esc(at('about_ph'))+'">'+esc(u.about)+'</textarea></label>'+'<label>'+esc(at('contrib_l'))+'<textarea class="fld" id="p-contrib" maxlength="500" rows="3" placeholder="'+esc(at('contrib_ph'))+'">'+esc(u.contrib)+'</textarea></label>'+
       '<div class="aerr" id="p-msg" role="status"></div><button type="submit" class="pbtn">'+esc(at('save'))+'</button></form>'+
       '<button type="button" class="pbtn sec" data-logout>'+esc(at('logout'))+'</button></div></div>';
   }else if(authMode==='code'){
@@ -2809,13 +2824,13 @@ function avSvg(code){
   if(sb==='che')s+='<path d="M30 40Q50 34 70 40" stroke="'+dk+'" stroke-width="3" fill="none"/><circle cx="42" cy="46" r="7.2" fill="#9ff3ff" fill-opacity=".38" stroke="'+dk+'" stroke-width="2"/><circle cx="58" cy="46" r="7.2" fill="#9ff3ff" fill-opacity=".38" stroke="'+dk+'" stroke-width="2"/><path d="M49 46h2" stroke="'+dk+'" stroke-width="2"/>';
   if(sb==='bio')s+='<path d="M61 24C73 14 86 24 74 35C67 33 61 31 61 24Z" fill="#3ccf6e"/><path d="M63 25L72 32" stroke="#1d8f46" stroke-width="1.2"/><circle cx="57" cy="23" r="3" fill="#ffd34d"/>';
   if(sb==='lit')s+='<path d="M72 10C82 12 86 24 74 38L68 32C74 26 76 18 72 10Z" fill="#fff" stroke="'+dk+'" stroke-width="1.2"/><path d="M68 32L62 40" stroke="'+dk+'" stroke-width="1.6" stroke-linecap="round"/>';
-  if(sb==='tjk')s+='<path d="M30 33C38 24 62 24 70 33L67 38C58 31 42 31 33 38Z" fill="#fff" stroke="'+dk+'" stroke-width="1.4"/><path d="M33 38C42 31 58 31 67 38" stroke="#d62828" stroke-width="2.2" fill="none"/><circle cx="50" cy="29" r="2.4" fill="#2d9d4a"/>';
-  if(sb==='rus')s+='<path d="M28 36L50 23L72 36L50 46Z" fill="'+dk+'"/><path d="M36 40V48C42 52 58 52 64 48V40L50 46Z" fill="'+dk+'"/><path d="M72 36V50" stroke="'+ac+'" stroke-width="1.8"/><circle cx="72" cy="52" r="2.4" fill="'+ac+'"/>';
+  if(sb==='tjk')s+='<path d="M30 28C38 17 62 17 70 28L67 32C58 25 42 25 33 32Z" fill="#fff" stroke="'+dk+'" stroke-width="1.4"/><path d="M33 32C42 25 58 25 67 32" stroke="#d62828" stroke-width="2.2" fill="none"/><circle cx="50" cy="22" r="2.4" fill="#2d9d4a"/>';
+  if(sb==='rus')s+='<path d="M37 22V30C43 34 57 34 63 30V22Z" fill="#1f2238"/><path d="M24 17L50 6L76 17L50 28Z" fill="'+dk+'"/><path d="M76 17V31" stroke="'+ac+'" stroke-width="1.8"/><circle cx="76" cy="33" r="2.4" fill="'+ac+'"/>';
   if(sb==='eng')s+='<rect x="25" y="39" width="9" height="13" rx="4.5" fill="#e63946"/><rect x="66" y="39" width="9" height="13" rx="4.5" fill="#e63946"/><path d="M29 40C27 22 73 22 71 40" stroke="#1d3557" stroke-width="3.4" fill="none"/><path d="M29 52Q30 62 42 61" stroke="#1d3557" stroke-width="1.6" fill="none"/>';
-  if(sb==='gog')s+='<path d="M27 36C27 24 73 24 73 36Z" fill="#c9a66b"/><rect x="22" y="34" width="56" height="5" rx="2.5" fill="#a9824a"/><rect x="27" y="31" width="46" height="3" fill="#2d6a4f"/>';
-  if(sb==='his')s+='<path d="M32 30L50 20L68 30L68 34L32 34Z" fill="#c9a66b"/><rect x="34" y="34" width="32" height="4" rx="2" fill="#8c6a3a"/><path d="M42 26H58" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>';
-  if(sb==='whi')s+='<circle cx="42" cy="46" r="7" fill="#fff" fill-opacity=".22" stroke="#8c5a2b" stroke-width="2"/><circle cx="58" cy="46" r="7" fill="#fff" fill-opacity=".22" stroke="#8c5a2b" stroke-width="2"/><path d="M49 46h2M35 45L30 43M65 45L70 43" stroke="#8c5a2b" stroke-width="1.8" fill="none"/><path d="M30 30L50 20L70 30Z" fill="#8c5a2b"/>';
-  if(sb==='law')s+='<path d="M30 32L50 22L70 32L70 36L30 36Z" fill="#2c2f48"/><rect x="26" y="36" width="48" height="4" rx="2" fill="#1b1b2b"/><path d="M62 40V50" stroke="#ffd34d" stroke-width="1.6"/><circle cx="62" cy="52" r="2.4" fill="#ffd34d"/>';
+  if(sb==='gog')s+='<path d="M28 30C28 16 72 16 72 30Z" fill="#c9a66b"/><rect x="21" y="28" width="58" height="5" rx="2.5" fill="#a9824a"/><rect x="28" y="25" width="44" height="3" fill="#2d6a4f"/>';
+  if(sb==='his')s+='<path d="M32 24L50 13L68 24L68 28L32 28Z" fill="#c9a66b"/><rect x="34" y="28" width="32" height="4" rx="2" fill="#8c6a3a"/><path d="M42 20H58" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>';
+  if(sb==='whi')s+='<circle cx="42" cy="46" r="7" fill="#fff" fill-opacity=".22" stroke="#8c5a2b" stroke-width="2"/><circle cx="58" cy="46" r="7" fill="#fff" fill-opacity=".22" stroke="#8c5a2b" stroke-width="2"/><path d="M49 46h2M35 45L30 43M65 45L70 43" stroke="#8c5a2b" stroke-width="1.8" fill="none"/><path d="M30 26L50 13L70 26Z" fill="#8c5a2b"/>';
+  if(sb==='law')s+='<path d="M37 22V30C43 34 57 34 63 30V22Z" fill="#1b1b2b"/><path d="M24 17L50 6L76 17L50 28Z" fill="#2c2f48"/><path d="M76 17V31" stroke="#ffd34d" stroke-width="1.8"/><circle cx="76" cy="33" r="2.4" fill="#ffd34d"/>';
   // subject badge
   s+='<g transform="translate(-8 8)"><circle cx="86" cy="14" r="9.5" fill="#fff" opacity=".95"/>';
   var ic={
