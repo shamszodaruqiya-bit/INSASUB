@@ -62,8 +62,8 @@ const REST_URL = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_
 const REST_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
 const USE_REST = !!(REST_URL && REST_TOKEN);
 const PREFIX = process.env.DB_PREFIX || 'infasub:';
-const SHARDS = ['users', 'codes', 'magic', 'fails', 'ms', 'sess', 'msgs', 'streak', 'olymp', 'prog', 'ep', 'contribs'];
-let db = { users: {}, codes: {}, magic: {}, fails: {}, ms: {}, sess: {}, msgs: [], streak: {}, olymp: {}, prog: {}, ep: {}, contribs: {} };
+const SHARDS = ['users', 'codes', 'magic', 'fails', 'ms', 'sess', 'msgs', 'streak', 'olymp', 'prog', 'ep', 'contribs', 'mlog'];
+let db = { users: {}, codes: {}, magic: {}, fails: {}, ms: {}, sess: {}, msgs: [], streak: {}, olymp: {}, prog: {}, ep: {}, contribs: {}, mlog: {} };
 const seen = {}; /* email -> время последней активности (в памяти) */
 const SESS_TTL = 60 * 24 * 3600 * 1000;
 const lastSaved = {};
@@ -253,9 +253,16 @@ function actSync(d) {
   seen[me] = now;
   const ids = idMap(), myId = uid(me);
   const adminView = isAdmin(me);
+  /* вклад участника: сумма голосов ▲/▼ под его публикациями (+3, −1 …), число публикаций и средняя оценка */
+  const cagg = {};
+  for (const c of Object.values(db.contribs || {})) {
+    const g = cagg[c.by] || (cagg[c.by] = { n: 0, net: 0, st: 0, sc: 0 }), rs = Object.values(c.r || {});
+    g.n++; g.net += Object.values(c.u || {}).reduce((x, y) => x + y, 0); g.st += rs.reduce((x, y) => x + y, 0); g.sc += rs.length;
+  }
   const users = Object.keys(db.users).map((e) => {
-    const u = db.users[e], p = u.p || {};
+    const u = db.users[e], p = u.p || {}, cg = cagg[uid(e)] || { n: 0, net: 0, st: 0, sc: 0 };
     return {
+      cn: cg.n, cv: cg.net, ca: cg.sc ? Math.round(cg.st / cg.sc * 10) / 10 : 0,
       id: uid(e), name: u.name, em: adminView ? e : maskEmail(e), main: p.main || '', av: p.av || '', school: p.school || '',
       country: p.country || '', city: p.city || '', about: p.about || '', cls: p.cls || '', org: p.org || '', contrib: p.contrib || '', created: u.created || 0, adm: isAdmin(e), aed: u.aed || 0,
       ago: seen[e] ? Math.round((now - seen[e]) / 1000) : null
@@ -265,7 +272,7 @@ function actSync(d) {
   for (const m of db.msgs) if (m.to === myId && !m.dlv) { m.dlv = now; dch = true; } /* устройство получателя забрало сообщение: «доставлено» */
   if (dch) save();
   const msgs = db.msgs.filter((m) => (m.to === myId || m.from === myId) && !(m.dm && m.dm.includes(myId))).slice(-300).map((m) => outMsg(m, ids));
-  return { ok: true, me: myId, admin: adminView, ep: db.ep[me] || 0, users, msgs, now, days: db.streak[me] || [], olymp: db.olymp[me] || null, solved: db.prog[me] || [] };
+  return { ok: true, me: myId, ml: msgQuota(me, myId, now), admin: adminView, ep: db.ep[me] || 0, users, msgs, now, days: db.streak[me] || [], olymp: db.olymp[me] || null, solved: db.prog[me] || [] };
 }
 
 
@@ -382,6 +389,13 @@ function actProfile(d) {
   return { ok: true };
 }
 
+/* лимит сообщений: не больше MSG_LIMIT исходящих за 24 часа от одного участника (администратор без лимита) */
+const MSG_LIMIT = 10, DAY = 86400000;
+function msgQuota(me, myId, now) {
+  if (isAdmin(me)) return { limit: 0, left: -1 };
+  const used = (db.mlog[myId] || []).filter((x) => now - x < DAY).length;
+  return { limit: MSG_LIMIT, left: Math.max(0, MSG_LIMIT - used) };
+}
 function actMsgSend(d) {
   const me = authTok(d);
   if (!me) return { ok: false, error: 'auth' };
@@ -390,10 +404,13 @@ function actMsgSend(d) {
   if (!ids[to] || to === myId || !text) return { ok: false, error: 'invalid' };
   const now = Date.now();
   if (db.msgs.filter((m) => m.from === myId && now - m.t < 60000).length >= 10) return { ok: false, error: 'wait' };
+  const q0 = msgQuota(me, myId, now);
+  if (q0.limit && q0.left <= 0) return { ok: false, error: 'limit', ml: q0 };
   const m = { id: crypto.randomBytes(6).toString('hex'), from: myId, to, text, t: now, read: false };
   db.msgs.push(m);
+  if (q0.limit) db.mlog[myId] = (db.mlog[myId] || []).filter((x) => now - x < DAY).concat(now); /* счётчик не зависит от удаления сообщений */
   save();
-  return { ok: true, msg: outMsg(m, ids) };
+  return { ok: true, msg: outMsg(m, ids), ml: msgQuota(me, myId, now) };
 }
 
 function actMsgRead(d) {
@@ -456,7 +473,7 @@ function actAdminEdit(d) {
   const u = db.users[e], old = u.p || {};
   const nm = cut(p.name, 60);
   if (nm.length >= 2) u.name = nm;
-  u.p = { main: MAINS.includes(p.main) ? p.main : '', av: old.av || '', school: cut(p.school, 60), country: cut(p.country, 40), city: cut(p.city, 40), about: cut(p.about, 500),
+  u.p = { main: MAINS.includes(p.main) ? p.main : '', av: /^[a-z]+:\d$/.test(String(p.av || '')) ? String(p.av) : (old.av || ''), school: cut(p.school, 60), country: cut(p.country, 40), city: cut(p.city, 40), about: cut(p.about, 500),
     cls: p.cls === undefined ? (old.cls || '') : cut(p.cls, 10), org: p.org === undefined ? (old.org || '') : cut(p.org, 80), contrib: p.contrib === undefined ? (old.contrib || '') : cut(p.contrib, 500) };
   u.aed = Date.now(); /* метка: клиент участника подхватит правку администратора */
   save();
@@ -472,6 +489,7 @@ function actAdminDelete(d) {
   for (const k in db.sess) if (db.sess[k].email === e) delete db.sess[k];
   db.msgs = db.msgs.filter((m) => m.from !== id && m.to !== id);
   for (const k in db.contribs) if (db.contribs[k].by === id) delete db.contribs[k];
+  delete db.mlog[id];
   save();
   return { ok: true };
 }
