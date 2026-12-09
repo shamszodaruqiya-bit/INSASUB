@@ -91,8 +91,8 @@
 .gated .ov [data-ov-close]{display:none}
 body.gated{overflow:hidden}
 body.gated>*:not(.ov):not(#gstrip):not(#ghint):not(script):not(style):not(.toast){filter:blur(10px) brightness(.85);pointer-events:none;user-select:none}
-.gated .ov{padding:64px 16px 150px}
-.gated .ov .dlg{max-height:calc(100vh - 220px)}
+.gated .ov{padding:64px 16px 24px}
+.gated .ov .dlg{max-height:calc(100vh - 100px)}
 
 .pwbox{position:relative;display:block}
 .pwbox .fld{padding-right:46px;width:100%}
@@ -1640,9 +1640,7 @@ en:{back:'← Back to books',chs:'Chapters',prev:'← Previous',next:'Next →',
 function bk(k){return (BK[lang]||BK.ru)[k]}
 
 /* ===== PDF books (open inside the site, Tajik section) ===== */
-var PDF_BOOKS=[{id:'abramyan',js:'',file:'abramyan.pdf',author:'Абрамян',pages:216,langs:['tg'],
-  t:{ru:'Задачник по программированию (C++, Python)',tg:'Маҷмӯаи масъалаҳо оид ба барномасозӣ (C++, Python)',en:'Programming problem book (C++, Python)'},
-  d:{ru:'Задачи с примерами и ответами на C++ и Python.',tg:'Масъалаҳо бо мисолҳо ва ҷавобҳо дар C++ ва Python.',en:'Problems with examples and answers in C++ and Python.'}}];
+var PDF_BOOKS=[];
 var PBT={ru:{read:'Читать',back:'← К книгам',newtab:'Открыть в новой вкладке',dl:'Скачать PDF',pg:'стр.',by:'Автор',prev:'← Назад',next:'Далее →',load:'Загрузка книги… (около 15 МБ, подождите)',fail:'Не удалось открыть книгу здесь. Откройте её в новой вкладке.',hint:'Книга открыта прямо на сайте. Если окно пустое, нажмите «Открыть в новой вкладке».'},
 tg:{read:'Хондан',back:'← Ба китобҳо',newtab:'Дар ҳамлаи нав кушодан',dl:'Зеркашии PDF',pg:'сах.',by:'Муаллиф',prev:'← Қафо',next:'Пеш →',load:'Китоб бор мешавад… (тақрибан 15 МБ, интизор шавед)',fail:'Китобро дар ин ҷо кушодан муяссар нашуд. Онро дар ҳамлаи нав кушоед.',hint:'Китоб бевосита дар сайт кушода шудааст. Агар равзана холӣ бошад, «Дар ҳамлаи нав кушодан»-ро пахш кунед.'},
 en:{read:'Read',back:'← Back to books',newtab:'Open in a new tab',dl:'Download PDF',pg:'p.',by:'Author',prev:'← Prev',next:'Next →',load:'Loading book… (about 15 MB, please wait)',fail:'Could not open the book here. Open it in a new tab.',hint:'The book opens right on the site. If the frame is empty, press “Open in a new tab”.'}};
@@ -1657,7 +1655,7 @@ function pdfCards(){
 }
 function isMobileUA(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')}
 var PDF_BLOBS={};
-/* the book lives in abramyan.js (base64 inside JavaScript); it is fetched once, only when somebody opens the book */
+
 function pdfLoad(b,cb){
   if(PDF_BLOBS[b.id])return cb(PDF_BLOBS[b.id]);
   function make(){
@@ -2670,7 +2668,7 @@ function rnd(){var a=new Uint8Array(8);if(window.crypto&&crypto.getRandomValues)
 var GTT={ru:{members:'Участники',online:'В сети',hint:'Сначала зарегистрируйтесь или войдите — потом откроется сайт'},tg:{members:'Иштирокчиён',online:'Дар шабака',hint:'Аввал сабти ном кунед ё ворид шавед — баъд сайт кушода мешавад'},en:{members:'Members',online:'Online',hint:'Register or sign in first — then the site opens'}};
 function GT(){return GTT[lang]||GTT.ru}
 function gateStrip(){
-  var el=document.getElementById('gstrip');
+  var el=document.getElementById('gstrip');if(el)el.remove();return;
   if(curUserObj()){if(el)el.remove();return;}
   var arr=[];
   if(SRV.pub)arr=SRV.pub.map(function(u){return {login:u.id,name:u.name||u.em,av:u.av}});
@@ -2886,7 +2884,7 @@ function openAuth(mode){
     var reg=authMode==='register';
     h+='<h2>'+esc(reg?at('tab_reg'):at('tab_login'))+'</h2><div class="atabs"><button type="button" data-amode="login" aria-pressed="'+!reg+'">'+esc(at('tab_login'))+'</button><button type="button" data-amode="register" aria-pressed="'+reg+'">'+esc(at('tab_reg'))+'</button></div>'+
     '<form id="authform" novalidate>'+(reg?'<label>'+esc(at('name'))+'<input class="fld" id="a-name" autocomplete="name" maxlength="60"></label>':'')+
-    (reg?'<label>'+esc(at('country_l'))+countrySel('a-country','')+'</label>'+cityInput('a-city','',true)+'<label>'+esc(at('cls_l'))+' <small>('+esc(at('opt_l'))+')</small>'+clsSel('a-cls','')+'</label>'+optInput('school_l','a-school',60,'')+optInput('org_l','a-org',80,'')+optArea('about_l','a-about',500,3,'',at('about_ph'))+optArea('contrib_l','a-contrib',500,3,'',at('contrib_ph')):'')+
+    (reg?'<label>'+esc(at('country_l'))+countrySel('a-country','')+'</label>':'')+
     '<label>'+esc(at('login'))+'<input class="fld" id="a-login" type="email" inputmode="email" autocomplete="email" maxlength="80" autocapitalize="none" spellcheck="false"></label>'+
     '<label>'+esc(at('pass'))+'<span class="pwbox"><input class="fld" id="a-pass" type="password" autocomplete="'+(reg?'new-password':'current-password')+'" maxlength="100"><button type="button" class="eye" data-eye aria-pressed="false" aria-label="'+esc(EYEL())+'" title="'+esc(EYEL())+'"><svg class="ey1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ey2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></span></label>'+
     (reg?'<label>'+esc(at('pass2'))+'<span class="pwbox"><input class="fld" id="a-pass2" type="password" autocomplete="new-password" maxlength="100"><button type="button" class="eye" data-eye aria-pressed="false" aria-label="'+esc(EYEL())+'" title="'+esc(EYEL())+'"><svg class="ey1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ey2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></span></label>':'')+
@@ -2930,7 +2928,7 @@ function submitAuth(){
   if(reg){
     var name=(document.getElementById('a-name').value||'').trim(),pw2=document.getElementById('a-pass2').value||'',cty=(document.getElementById('a-country').value||'').trim();
     if(!name||!email||!pw||!pw2||!cty)return authErr('e_fill');
-    var gv=function(i){var e=document.getElementById(i);return e?(e.value||'').trim():''};pendReg={country:cty.slice(0,40),cls:gv('a-cls').slice(0,10),school:gv('a-school').slice(0,60),org:gv('a-org').slice(0,80),city:gv('a-city').slice(0,40),about:gv('a-about').slice(0,500),contrib:gv('a-contrib').slice(0,500)};
+    var gv=function(i){var e=document.getElementById(i);return e?(e.value||'').trim():''};pendReg={country:cty.slice(0,40),cls:'',school:'',org:'',city:'',about:'',contrib:''};
     if(name.length<2)return authErr('e_name');
     if(!EMAIL.test(email))return authErr('e_email');
     if(pw.length<6)return authErr('e_pass');
