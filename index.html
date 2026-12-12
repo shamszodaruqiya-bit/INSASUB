@@ -4549,10 +4549,24 @@ html[data-ny] .tile{transition:transform .25s}html[data-ny] .tile:hover{transfor
 .nysw{transform-origin:50% 100%;animation:nyw 3s ease-in-out infinite}@keyframes nyw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .nyl{animation:nyo 1.2s steps(2) infinite}@keyframes nyo{50%{opacity:.25}}
 .nyf{position:fixed;left:0;right:0;bottom:0;z-index:75;pointer-events:none}.nyf>div{justify-content:space-between;padding:0 24px;border:0}.nyf svg:nth-child(n+2):nth-child(-n+4){display:none}@media(max-width:700px){.nyf{display:none!important}}html[data-ny] body:not(.gated) .nyf{display:none}
-.nyt{position:fixed;left:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:75;border:2px solid #fff;border-radius:99px;padding:8px 14px;font-weight:700;background:#C62839;color:#fff;box-shadow:0 8px 22px -8px #000c}
 @media(max-width:860px){html[data-ny] .nav{top:calc(env(safe-area-inset-top,0px) + 69px)}.nyh .nyx2{display:none}}
 html[data-ny] .olybar{top:74px}
 @media(prefers-reduced-motion:reduce){.nys{display:none!important}.nyg i::after,.nysw,.nyl,.nyd svg{animation:none!important}}
+html:root[data-ny]:not([data-theme="light"]){--bg:#0A1650;--panel:#132268;--surface:#1A2D80;--line:#4A6BD6;--soft:#24399A;--accent:#FFD60A;--s-cyan:#3DFFE0;--s-pink:#FF5FB0;--s-green:#5CFF8A;--s-orange:#FF9438}
+html[data-ny] body{background-color:var(--bg);background-image:var(--pat),radial-gradient(circle at 12% 18%,#ff2e7e44,transparent 38%),radial-gradient(circle at 88% 35%,#00e5ff40,transparent 40%),radial-gradient(circle at 45% 90%,#3dff7a33,transparent 42%);background-size:160px 160px,auto,auto,auto;background-attachment:fixed}
+html[data-ny] .nyh>div{position:relative;min-height:190px;background:linear-gradient(120deg,#5B1FD6,#0A6CFF 45%,#00B8C8 75%,#E8246F);background-size:250% 100%;animation:nyau 10s ease-in-out infinite alternate;box-shadow:0 0 34px #3FA9FF88}
+@keyframes nyau{to{background-position:100% 0}}
+.nyh p{color:#FFF6B0;text-shadow:0 3px 0 #C4122F,0 0 24px #FFD60A}
+.nyh .nyt2{width:clamp(34px,5vw,66px);margin-inline:-8px}
+html[data-ny] .tile{border-top-color:var(--c);box-shadow:0 0 22px -6px var(--c)}
+.nyd .nyt2{width:clamp(38px,6vw,86px);margin-inline:-10px}
+.nysa{position:fixed;left:0;top:12%;width:clamp(230px,34vw,440px);z-index:79;pointer-events:none;visibility:hidden;filter:drop-shadow(0 0 12px #FFE98A)}
+.nydr{position:fixed;z-index:78;pointer-events:none;font-size:26px}
+.nyt{display:none;flex:none;height:28px;padding:0 9px;border:1.5px solid #fff;border-radius:99px;background:#D7142F;color:#fff;font-size:.74rem;font-weight:700;white-space:nowrap}
+.nyt{display:inline-block}
+body.gated>.nyt{position:fixed;top:30px;right:10px;z-index:75;filter:none!important;pointer-events:auto!important}body.gated>.nyg,body.gated>.nys,body.gated>.nyf,body.gated>.nysa{filter:none!important}
+@media(max-width:700px){.nyt{width:30px;padding:0;font-size:.85rem}.nyt span{display:none}.nyh .nyt2{display:none}.nyh>div{min-height:0!important}}
+@media(prefers-reduced-motion:reduce){.nysa,.nydr{display:none}.nyh>div{animation:none!important}}
 </style>
 <script>
 (function(){
@@ -4569,18 +4583,28 @@ en:['Happy New Year 2027!','Standard','New Year',['Top marks this year!','May ev
 function L(){var b=document.querySelector('#seg [aria-pressed="true"]');return T[b&&b.getAttribute('data-l')]||T.ru}
 function el(tag,cls,html){var e=document.createElement(tag);e.className=cls;e.innerHTML=html||'';return e}
 var g=el('div','nyx nyg'),cv=el('canvas','nyx nys'),hero=el('div','nyx nyh'),deco=el('div','nyx nyd'),gate=el('div','nyx nyf'),btn=el('button','nyt');
+var tree2=tree.replace('<svg ','<svg class="nyt2" ');
 g.setAttribute('aria-hidden','true');cv.setAttribute('aria-hidden','true');btn.type='button';
 var C=['#FF4D5E','#FFD166','#4DE38A','#5CC8FF','#D58CFF'],h='';for(var i=0;i<120;i++)h+='<i style="--b:'+C[i%5]+';--d:'+(i%5)*.3+'s"></i>';g.innerHTML=h;
-hero.innerHTML='<div>'+tree+'<span class="nyx2">'+gift(G[0][0],G[0][1])+'</span><p></p><span class="nyx2">'+gift(G[3][0],G[3][1])+'</span>'+man+'</div>';
-deco.innerHTML='<div>'+man+G.map(function(x,i){return '<button type="button" data-w="'+i+'" aria-label="🎁">'+gift(x[0],x[1])+'</button>'}).join('')+tree+man+'</div><p class="nyw" role="status"></p>';
+hero.innerHTML='<div>'+tree+tree2+'<span class="nyx2">'+gift(G[0][0],G[0][1])+'</span><p></p><span class="nyx2">'+gift(G[3][0],G[3][1])+'</span>'+man+tree2+tree+'</div>';
+deco.innerHTML='<div>'+tree+tree2+man+G.map(function(x,i){return '<button type="button" data-w="'+i+'" aria-label="🎁">'+gift(x[0],x[1])+'</button>'}).join('')+man+tree2+tree+'</div><p class="nyw" role="status"></p>';
 gate.innerHTML='<div>'+man+gift(G[0][0],G[0][1])+tree+gift(G[2][0],G[2][1])+man+'</div>';
 var shell=document.querySelector('.shell');shell.parentNode.insertBefore(hero,shell);shell.parentNode.insertBefore(deco,shell.nextSibling);
-[g,cv,gate,btn].forEach(function(e){B.appendChild(e)});
+[g,cv,gate].forEach(function(e){B.appendChild(e)});
+var th=document.getElementById('theme');th.parentNode.insertBefore(btn,th);
+function deer(x){return '<g transform="translate('+x+' 0)"><g fill="#B8733A"><ellipse cx="30" cy="62" rx="24" ry="13"/><path d="M42 60l8-28 14 2-12 32z"/><ellipse cx="60" cy="33" rx="13" ry="9"/></g><path d="M14 70L2 90M24 73l-4 20M38 73l12 18M48 68l18 14" stroke="#8A5226" stroke-width="5" stroke-linecap="round"/><path d="M55 26l-6-18M52 17l-9-5M61 25l5-19M64 14l9-6" stroke="#FFE0A3" stroke-width="3" fill="none"/><circle cx="73" cy="34" r="4" fill="#FF2D2D"/><circle cx="62" cy="31" r="2" fill="#000"/></g>'}
+var santa=el('div','nyx nysa',S('0 0 420 110','<path d="M85 62Q200 90 390 58" fill="none" stroke="#FFD60A" stroke-width="3"/><circle cx="30" cy="42" r="18" fill="#2FBF5A"/><path d="M26 25h8v34h-8z" fill="#FFD60A"/><path d="M50 70q-6-34 16-34t26 34z" fill="#E5132F"/><circle cx="72" cy="30" r="12" fill="#FFD2B0"/><path d="M60 32q12 30 26 0-12 10-26 0z" fill="#fff"/><path d="M58 24Q70-4 92 14L84 24z" fill="#E5132F"/><path d="M58 21h28v7H58z" fill="#fff"/><circle cx="93" cy="15" r="5" fill="#fff"/><path d="M8 58q18 4 34 0h66q6 30-30 32H34Q6 88 8 58z" fill="#D7142F" stroke="#FFD60A" stroke-width="3"/><path d="M14 102h92q18 0 14-16M38 90v12M82 90v12" fill="none" stroke="#FFD60A" stroke-width="4"/>'+deer(150)+deer(235)+deer(320)));
+santa.setAttribute('aria-hidden','true');B.appendChild(santa);
+function place(){if(B.classList.contains('gated')){if(btn.parentNode!==B)B.appendChild(btn);btn.removeAttribute('inert')}else if(btn.parentNode===B)th.parentNode.insertBefore(btn,th)}
+new MutationObserver(place).observe(B,{attributes:true,attributeFilter:['class']});new MutationObserver(function(){if(btn.hasAttribute('inert'))btn.removeAttribute('inert')}).observe(btn,{attributes:true,attributeFilter:['inert']});place();
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,timer=0;
+function drop(){var r=santa.getBoundingClientRect();if(!on||r.left<0||r.left>innerWidth-40)return;var d=el('div','nydr','🎁');d.style.left=r.left+20+'px';d.style.top=r.top+r.height*.7+'px';B.appendChild(d);d.animate([{transform:'none'},{transform:'translateY('+innerHeight*.6+'px) rotate(300deg)',opacity:0}],{duration:2600,easing:'ease-in'}).onfinish=function(){d.remove()}}
+function fly(){clearTimeout(timer);if(!on||calm)return;if(!document.hidden){santa.style.top=8+Math.random()*30+'%';var W=santa.offsetWidth;santa.animate([0,.25,.5,.75,1].map(function(k){return {visibility:'visible',transform:'translate('+(-W+k*(innerWidth+W))+'px,'+(k*4%2?-28:12)+'px)'}}),{duration:11000});[3000,4800,6600,8400].forEach(function(ms){setTimeout(drop,ms)})}timer=setTimeout(fly,30000+Math.random()*20000)}
 var cx=cv.getContext('2d'),F=[],raf=0,w,hh,wish=-1;
 function size(){w=cv.width=innerWidth;hh=cv.height=innerHeight;F=[];for(var i=0;i<Math.min(110,w/11);i++)F.push({x:Math.random()*w,y:Math.random()*hh,r:1+Math.random()*2.6,p:Math.random()*6})}
 function snow(t){cx.clearRect(0,0,w,hh);cx.fillStyle='rgba(255,255,255,.85)';cx.strokeStyle='rgba(90,140,200,.5)';F.forEach(function(f){f.y+=f.r*.35;f.x+=Math.sin(t/900+f.p)*.4;if(f.y>hh){f.y=-5;f.x=Math.random()*w}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.3);cx.fill();cx.stroke()});raf=requestAnimationFrame(snow)}
-function text(){var t=L();hero.querySelector('p').textContent=t[0];btn.textContent=on?'↩ '+t[1]:'🎄 '+t[2];deco.querySelector('.nyw').textContent=wish<0?'':'🎁 '+t[3][wish]}
-function apply(){if(on)H.setAttribute('data-ny','');else H.removeAttribute('data-ny');cancelAnimationFrame(raf);if(on){size();raf=requestAnimationFrame(snow)}text()}
+function text(){var t=L();hero.querySelector('p').textContent=t[0];btn.innerHTML=(on?'↩':'🎄')+'<span> '+(on?t[1]:t[2])+'</span>';btn.title=btn.ariaLabel=on?t[1]:t[2];deco.querySelector('.nyw').textContent=wish<0?'':'🎁 '+t[3][wish]}
+function apply(){if(on)H.setAttribute('data-ny','');else H.removeAttribute('data-ny');cancelAnimationFrame(raf);if(on){size();raf=requestAnimationFrame(snow)}else santa.getAnimations().forEach(function(a){a.cancel()});clearTimeout(timer);if(on)timer=setTimeout(fly,2500);text()}
 btn.onclick=function(){on=!on;try{localStorage.setItem('infasub-ny',on?'on':'off')}catch(e){}apply()};
 deco.onclick=function(e){var b=e.target.closest('[data-w]');if(b){wish=+b.getAttribute('data-w');text()}};
 document.getElementById('seg').addEventListener('click',function(){setTimeout(text,0)});
